@@ -147,6 +147,7 @@ plugins:
       bib_file: "docs/assets/files/references.bib"
       csl_file: "docs/assets/files/ieee.csl"
       bib_by_default: false
+      enable_inline_citations: false
 
   # Localization & taxonomy
   - i18n:
@@ -256,6 +257,12 @@ extra:
 
     rag:
       les01: knowledge-base/rag/01-vanilla-rag
+
+# Exclude raw sources, reference slices, and agent skill files from build
+exclude_docs: |
+  assets/sources/
+  iai-lab/
+  research/
 
 # [NAV] Global site navigation tree
 nav:
