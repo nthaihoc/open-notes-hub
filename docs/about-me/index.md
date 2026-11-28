@@ -69,7 +69,7 @@ hide:
     <a href="mailto:thaihocit02@gmail.com" title="Email">:material-email:</a>
     <a href="https://github.com/nthaihoc" title="GitHub">:simple-github:</a>
     <a href="https://scholar.google.com/citations?user=SvS3rssAAAAJ&hl=vi" title="Google Scholar">:material-school:</a>
-    <a href="../assets/files/curriculum_vitae.pdf" title="CV">:material-text-box-edit:</a>
+    <a href="../assets/files/cv_nthoc_aiengineer.pdf" title="CV">:material-text-box-edit:</a>
 </p>
 
 </div>
@@ -78,9 +78,9 @@ hide:
 
 👋 Hello! I am **Nguyen Thai Hoc**, an **AI Research Engineer** with a core focus on **Computer Vision** and **Machine Learning**.
 
-My AI journey began in 2023 with undergraduate research at [University of Information and Communication Technology (ICTU)](https://ictu.edu.vn) under the mentorship of [**Dr. Xuan-Thi Tran**](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate)[^ttxuan]. I then joined the [Institute of Applied Science and Technology (IAST)](https://iast.ictu.edu.vn), progressing from a Computer Vision Intern (August 2023) to an official AI Engineer (August 2024) under the guidance of [**Dr. Xuan-Lam Dinh**](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate)[^dxlam] and [**Dr. Van-Khanh Tran**](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi)[^tvkhanh], building practical AI solutions for **Healthcare** and **Education** alongside academic research.
+My AI journey began in 2023 with undergraduate research at [University of Information and Communication Technology (ICTU)](https://ictu.edu.vn) under the mentorship of [**Dr. Xuan-Thi Tran**](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate)[^ttxuan]. I then joined the [Institute of Applied Science and Technology (IAST)](https://iast.ictu.edu.vn), progressing from a Computer Vision Intern (August 2023) to an official AI Engineer (August 2024) under the guidance of [**Dr. Xuan-Lam Dinh**](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate)[^dxlam] and [**Dr. Van-Khanh Tran**](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi)[^tvkhanh], building practical AI solutions for **Healthcare** (medical imaging) and **Education** (speech processing and pronunciation assessment) alongside academic research.
 
-In 2026, I graduated from the **AI IN ACTION** intensive training program at **VinUniversity** (including a two-month hands-on engineering stint at **VinSmart Future**), sharpening my ability to architect and deliver production-ready AI systems. Currently, I am actively expanding into **Large Language Models (LLMs)**, **Vision-Language Models (VLMs)**, and **MLOps/LLMOps** to master the end-to-end model lifecycle. To me, AI is more than just algorithms—it is a tool to solve real-world problems cleanly and create lasting impact.
+In 2026, I graduated from the **AI IN ACTION** intensive training program at **VinUniversity** (including a two-month hands-on engineering stint at **VinSmart Future**), sharpening my ability to architect and deliver production-ready AI systems. Currently, I am actively expanding into **Large Language Models (LLMs)**, **Vision-Language Models (VLMs)**, and **MLOps/LLMOps** to master the end-to-end model lifecycle. To me, AI is more than just algorithms-it is a tool to solve real-world problems cleanly and create lasting impact.
 
 [^ttxuan]: Deputy Director, International Training Institute - ICTU.
 [^dxlam]: Director, Institute of Applied Science and Technology (IAST) – ICTU.
@@ -144,3 +144,5 @@ In 2026, I graduated from the **AI IN ACTION** intensive training program at **V
     **Keywords:** `Customer Segmentation` `RFM` `K-means Clustering` `Hadoop` `Spark`
 
 </div>
+
+---

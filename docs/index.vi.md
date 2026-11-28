@@ -52,7 +52,7 @@ img_credit_prefix: "Hình ảnh từ"
 
     Biến sự phức tạp thành đơn giản. Hệ thống hóa và chuyển hóa các ghi chú học thuật chuyên sâu thành những bài học trực quan, dễ tiếp cận nhất.
 
-    [![Ghi chú bài giảng](https://img.shields.io/badge/B%C3%A0i_gi%E1%BA%A3ng-30%2B-0ea5e9?style=flat&labelColor=0369a1&logo=readthedocs&logoColor=white)](courses/index.md)
+    [![Ghi chú bài giảng](https://img.shields.io/badge/B%C3%A0i_gi%E1%BA%A3ng-30%2B-0ea5e9?style=flat&labelColor=0369a1&logo=readthedocs&logoColor=white)]({{config.site_url}}{{links.courses}})
 
 -   ![Ảnh bìa Cơ sở tri thức](https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&h=400&fit=crop)
 
@@ -62,7 +62,7 @@ img_credit_prefix: "Hình ảnh từ"
 
     Hệ thống hóa tư duy. Xây dựng mạng lưới kiến thức đa ngành có cấu trúc chặt chẽ, hỗ trợ tra cứu nhanh chóng và định hình tư duy nghiên cứu dài hạn.
 
-    [![Cơ sở tri thức](https://img.shields.io/badge/Ch%E1%BB%A7_%C4%91%E1%BB%81-30%2B-10b981?style=flat&labelColor=047857&logo=gitbook&logoColor=white)](knowledge-base/index.md)
+    [![Cơ sở tri thức](https://img.shields.io/badge/Ch%E1%BB%A7_%C4%91%E1%BB%81-30%2B-10b981?style=flat&labelColor=047857&logo=gitbook&logoColor=white)](https://)
 
 -   ![Ảnh bìa Kho tài nguyên](https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&h=400&fit=crop)
 
@@ -72,7 +72,7 @@ img_credit_prefix: "Hình ảnh từ"
 
     Kho lưu trữ chọn lọc các tài liệu giá trị, bám sát các xu hướng công nghệ cốt lõi và sự phát triển của AI.
 
-    [![Kho tài nguyên](https://img.shields.io/badge/T%C3%A0i_nguy%C3%AAn-30%2B-f97316?style=flat&labelColor=c2410c&logo=awesomelists&logoColor=white)](resources/index.md)
+    [![Kho tài nguyên](https://img.shields.io/badge/T%C3%A0i_nguy%C3%AAn-30%2B-f97316?style=flat&labelColor=c2410c&logo=awesomelists&logoColor=white)](https://)
 
 </div>
 
@@ -95,3 +95,5 @@ img_credit_prefix: "Hình ảnh từ"
     - :material-email-outline: Gửi thư liên hệ trực tiếp qua [$@$Email](mailto:nthoc.ictu@gmail.com).
 
 </div>
+
+---

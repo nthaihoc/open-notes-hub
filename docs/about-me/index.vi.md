@@ -69,7 +69,7 @@ hide:
     <a href="mailto:thaihocit02@gmail.com" title="Email">:material-email:</a>
     <a href="https://github.com/nthaihoc" title="GitHub">:simple-github:</a>
     <a href="https://scholar.google.com/citations?user=SvS3rssAAAAJ&hl=vi" title="Google Scholar">:material-school:</a>
-    <a href="../assets/files/curriculum_vitae.pdf" title="CV">:material-text-box-edit:</a>
+    <a href="../assets/files/cv_nthoc_aiengineer.pdf" title="CV">:material-text-box-edit:</a>
 </p>
 
 </div>
@@ -78,7 +78,7 @@ hide:
 
 Tôi là **Nguyễn Thái Học**, một **AI Research Engineer** chuyên sâu về **Computer Vision** và **Machine Learning**.
 
-Hành trình AI của tôi bắt đầu từ nghiên cứu khoa học năm 2023 tại [Trường Đại học Công nghệ Thông tin và Truyền thông (ICTU)](https://ictu.edu.vn) dưới sự dẫn dắt của [**TS. Trần Xuân Thi**](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate)[^ttxuan]. Sau đó, tôi gia nhập [Viện Khoa học và Công nghệ Ứng dụng (IAST)](https://iast.ictu.edu.vn), phát triển từ Thực tập sinh Thị giác máy tính lên Kỹ sư AI chính thức dưới sự hướng dẫn của [**TS. Đinh Xuân Lâm**](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate)[^dxlam] và [**TS. Trần Văn Khánh**](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi)[^tvkhanh], tập trung vào các bài toán **Y tế** và **Giáo dục** song song với công bố khoa học.
+Hành trình AI của tôi bắt đầu từ nghiên cứu khoa học năm 2023 tại [Trường Đại học Công nghệ Thông tin và Truyền thông (ICTU)](https://ictu.edu.vn) dưới sự dẫn dắt của [**TS. Trần Xuân Thi**](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate)[^ttxuan]. Sau đó, tôi gia nhập [Viện Khoa học và Công nghệ Ứng dụng (IAST)](https://iast.ictu.edu.vn), phát triển từ Thực tập sinh Thị giác máy tính lên Kỹ sư AI chính thức dưới sự hướng dẫn của [**TS. Đinh Xuân Lâm**](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate)[^dxlam] và [**TS. Trần Văn Khánh**](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi)[^tvkhanh], tập trung vào các bài toán **Y tế** (chẩn đoán hình ảnh) và **Giáo dục** (xử lý tiếng nói và đánh giá phát âm) song song với công bố khoa học.
 
 Năm 2026, tôi hoàn thành chương trình đào tạo chuyên sâu **AI IN ACTION** tại **VinUniversity** (bao gồm hai tháng thực chiến kỹ thuật tại **VinSmart Future**) nhằm hoàn thiện năng lực thiết kế và vận hành các hệ thống AI chuẩn thực tế. Hiện tại, tôi chủ động mở rộng chuyên môn sang **Large Language Models (LLMs)**, **Vision-Language Models (VLMs)** và **MLOps/LLMOps** để làm chủ trọn vẹn vòng đời từ mô hình đến sản phẩm. Với tôi, giá trị cốt lõi của AI nằm ở khả năng giải quyết gọn ghẽ các bài toán thực tiễn và tạo ra tác động bền vững.
 
@@ -144,3 +144,5 @@ Năm 2026, tôi hoàn thành chương trình đào tạo chuyên sâu **AI IN AC
     **Từ khóa:** `Customer Segmentation` `RFM` `K-means Clustering` `Hadoop` `Spark`
 
 </div>
+
+---

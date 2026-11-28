@@ -62,7 +62,7 @@ img_credit_prefix: "Image courtesy of"
 
     Systematizing thought. A clearly structured, multi-disciplinary network that supports quick lookups and shapes long-term research thinking.
 
-    [![Topics](https://img.shields.io/badge/Topics-30%2B-10b981?style=flat&labelColor=047857&logo=gitbook&logoColor=white)]({{config.site_url}}{{links.knowledge_base}})
+    [![Topics](https://img.shields.io/badge/Topics-30%2B-10b981?style=flat&labelColor=047857&logo=gitbook&logoColor=white)](https://)
 
 -   ![Resources Cover](https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&h=400&fit=crop)
 
@@ -72,8 +72,7 @@ img_credit_prefix: "Image courtesy of"
 
     A curated repository of valuable materials, closely tracking core technology trends and the evolution of Artificial Intelligence.
 
-    [![Resources](https://img.shields.io/badge/Resources-30%2B-f97316?style=flat&labelColor=c2410c&logo=awesomelists&logoColor=white)](resources/README.md)
-
+    [![Resources](https://img.shields.io/badge/Resources-30%2B-f97316?style=flat&labelColor=c2410c&logo=awesomelists&logoColor=white)](https://)
 </div>
 
 ## Contributing
@@ -95,3 +94,5 @@ img_credit_prefix: "Image courtesy of"
     - :material-email-outline: Drop me an [$@$Email](mailto:nthoc.ictu@gmail.com).
 
 </div>
+
+---
