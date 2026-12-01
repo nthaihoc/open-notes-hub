@@ -263,6 +263,8 @@ exclude_docs: |
   assets/sources/
   iai-lab/
   research/
+  courses/applied-machine-learning/00-support-vector-machines.md
+  courses/applied-machine-learning/01-decision-trees.md
 
 # [NAV] Global site navigation tree
 nav:
