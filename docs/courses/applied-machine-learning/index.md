@@ -24,13 +24,13 @@ color: "#eca62f"
 
 **Target Audience.** Designed for beginners entering the fields of Artificial Intelligence (AI) and Machine Learning. Learners with existing foundational knowledge can also use this material as a structured, practical reference.
 
-**Structure.** Designed into 5 core modules, progressing from theoretical foundations to real-world deployment, detailed in [[syllabus](#aml-syllabus)]:
+**Structure.** Organized as a continuous progression from foundational concepts to production deployment, the notes cover key topics detailed in [[syllabus](#aml-syllabus)]:
 
-- **Module 01. Overview & Environment:** ML fundamentals and workspace environment setup.
-- **Module 02. EDA & Preprocessing:** Data exploration, cleaning, and feature engineering.
-- **Module 03. Supervised Learning:** Model evaluation & cross-validation, regression/classification algorithms, and hyperparameter tuning.
-- **Module 04. Unsupervised Learning:** Clustering algorithms and dimensionality reduction techniques.
-- **Module 05. Pipelines & Deployment:** End-to-end workflow automation with Pipelines and API-based model deployment.
+- **Foundations & Environment:** Core ML taxonomy, problem formulation, and Python data science workspace setup.
+- **Data Exploration & Engineering:** Exploratory data analysis (EDA), data cleaning, and feature engineering.
+- **Supervised Learning:** Evaluation metrics, cross-validation, regression/classification algorithms, and hyperparameter tuning.
+- **Unsupervised Learning:** Clustering algorithms and dimensionality reduction techniques.
+- **Pipelines & Deployment:** Automated Scikit-learn pipelines and API-based model serving.
 
 ## What will you learn?
 
@@ -51,28 +51,180 @@ To get the most out of this course, learners should prepare the following founda
 
 ## Syllabus { #aml-syllabus }
 
-| Lecture | Status | Resources |
-| :------ | :--------: | :--------: |
-| ^^**Module 01. Overview & Environment**^^ | | |
-| **Lecture 01. Introduction to ML**<ul markdown="1"><li>ML taxonomy: Supervised, Unsupervised, and Reinforcement Learning</li><li>Problem formulation & core engineering challenges</li></ul> | :material-clock-outline: | — |
-| **Lecture 02. ML Development Roadmap**<ul markdown="1"><li>End-to-end ML lifecycle</li><li>Core pillars: Data, Model, and Compute</li><li>MLOps fundamentals (Machine Learning Operations)</li></ul> | :material-clock-outline: | — |
-| **Lecture 03. Python for Data Science**<ul markdown="1"><li>Environment setup: Anaconda, Jupyter, Google Colab, and Kaggle</li><li>Core ecosystem: NumPy (linear algebra), Pandas (data manipulation), Matplotlib & Seaborn (visualization)</li></ul> | :material-clock-outline: | — |
-| ^^**Module 02. EDA & Preprocessing**^^ | | |
-| **Lecture 04. Exploratory Data Analysis (EDA)**<ul markdown="1"><li>Univariate & multivariate analysis</li><li>Distribution visualization & correlation matrix</li><li>Data splitting strategies (Train/Val/Test) & data leakage prevention</li></ul> | :material-clock-outline: | — |
-| **Lecture 05. Data Cleaning & Preprocessing**<ul markdown="1"><li>Outlier detection & handling</li><li>Missing data imputation & deduplication</li><li>Class imbalance handling techniques</li></ul> | :material-clock-outline: | — |
-| **Lecture 06. Feature Engineering**<ul markdown="1"><li>Feature selection: RFE (Recursive Feature Elimination), Feature Importance</li><li>Feature transformation: Scaling, Encoding</li><li>Feature creation & extraction</li></ul> | :material-clock-outline: | — |
-| ^^**Module 03. Supervised Learning**^^ | | |
-| **Lecture 07. Model Evaluation & Cross-Validation**<ul markdown="1"><li>Bias-Variance Tradeoff & Learning Curves</li><li>Cross-validation strategies: K-Fold, Stratified K-Fold</li><li>Evaluation metrics: Regression (MAE, MSE, RMSE, $R^2$) & Classification (Confusion Matrix, Precision, Recall, F1-Score, ROC-AUC, PR-AUC)</li></ul> | :material-clock-outline: | — |
-| **Lecture 08. Linear Models**<ul markdown="1"><li>Linear & Logistic Regression</li><li>Optimization methods: Gradient Descent, Normal Equation</li><li>Regularization: Ridge (L2), Lasso (L1), Elastic Net</li></ul> | :material-clock-outline: | — |
-| **Lecture 09. Support Vector Machines (SVM)**<ul markdown="1"><li>Hard Margin & Soft Margin principles</li><li>Kernel Trick & non-linear classification</li></ul> | :material-check-circle: | [[notes]({{ config.site_url }}{{ links.aml.les09 }})] [[code]({{ config.site_url }}{{ links.aml.les09 }}#implementation)] |
-| **Lecture 10. Tree-based Models**<ul markdown="1"><li>Decision Tree architectures: CART, ID3</li><li>Ensemble learning: Random Forest, Gradient Boosting</li><li>Overfitting control & pruning strategies</li></ul> | :material-check-circle: | [[notes]({{ config.site_url }}{{ links.aml.les10 }})] |
-| **Lecture 11. Instance-based & Probabilistic Models**<ul markdown="1"><li>k-Nearest Neighbors (k-NN) & distance metrics</li><li>Probabilistic classification with Naive Bayes (Gaussian, Multinomial)</li></ul> | :material-clock-outline: | — |
-| **Lecture 12. Hyperparameter Tuning & Model Selection**<ul markdown="1"><li>Model Parameters vs. Hyperparameters</li><li>Hyperparameter search strategies: Grid Search, Random Search</li><li>Model comparison and selection workflows</li></ul> | :material-clock-outline: | — |
-| ^^**Module 04. Unsupervised Learning**^^ | | |
-| **Lecture 13. Clustering Algorithms**<ul markdown="1"><li>Centroid-based clustering: k-Means, k-Medoids</li><li>Density-based clustering: DBSCAN</li><li>Clustering evaluation with Silhouette Score</li></ul> | :material-clock-outline: | — |
-| **Lecture 14. Dimensionality Reduction**<ul markdown="1"><li>Principal Component Analysis (PCA)</li><li>Non-linear dimensionality reduction & manifold learning with t-SNE</li></ul> | :material-clock-outline: | — |
-| ^^**Module 05. Pipelines & Deployment**^^ | | |
-| **Lecture 15. ML Pipelines & Deployment**<ul markdown="1"><li>Automating preprocessing & training with Scikit-learn Pipelines</li><li>Model serialization: Pickle, Joblib</li><li>API serving fundamentals & model deployment</li></ul> | :material-clock-outline: | — |
+<div class="grid cards" markdown>
+
+-   :material-book-open-page-variant-outline: **Lecture 01. Introduction to Machine Learning**
+
+    ---
+
+    - ML taxonomy: Supervised, Unsupervised, and Reinforcement Learning.
+    - Problem formulation & core engineering challenges.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 02. ML Development Roadmap**
+
+    ---
+
+    - End-to-end ML lifecycle.
+    - Core pillars: Data, Model, and Compute.
+    - MLOps fundamentals (Machine Learning Operations).
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 03. Python for Data Science**
+
+    ---
+
+    - Environment setup: Anaconda, Jupyter, Google Colab, and Kaggle.
+    - Core ecosystem: NumPy (linear algebra), Pandas (data manipulation), Matplotlib & Seaborn (visualization).
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 04. Exploratory Data Analysis (EDA)**
+
+    ---
+
+    - Univariate & multivariate analysis.
+    - Distribution visualization & correlation matrix.
+    - Data splitting strategies (Train/Val/Test) & data leakage prevention.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 05. Data Cleaning & Preprocessing**
+
+    ---
+
+    - Outlier detection & handling.
+    - Missing data imputation & deduplication.
+    - Class imbalance handling techniques.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 06. Feature Engineering**
+
+    ---
+
+    - Feature selection: RFE (Recursive Feature Elimination), Feature Importance.
+    - Feature transformation: Scaling, Encoding.
+    - Feature creation & extraction.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 07. Model Evaluation & Cross-Validation**
+
+    ---
+
+    - Bias-Variance Tradeoff & Learning Curves.
+    - Cross-validation strategies: K-Fold, Stratified K-Fold.
+    - Evaluation metrics: Regression (MAE, MSE, RMSE, $R^2$) & Classification (Confusion Matrix, Precision, Recall, F1-Score, ROC-AUC, PR-AUC).
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 08. Linear Models**
+
+    ---
+
+    - Linear & Logistic Regression.
+    - Optimization methods: Gradient Descent, Normal Equation.
+    - Regularization: Ridge (L2), Lasso (L1), Elastic Net.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 09. Support Vector Machines (SVM)**
+
+    ---
+
+    - Hard Margin & Soft Margin principles.
+    - Kernel Trick & non-linear classification.
+
+    [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://)
+
+-   :material-book-open-page-variant-outline: **Lecture 10. Tree-based Models**
+
+    ---
+
+    - Decision Tree architectures: CART, ID3.
+    - Ensemble learning: Random Forest, Gradient Boosting.
+    - Overfitting control & pruning strategies.
+
+    [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://)
+
+-   :material-book-open-page-variant-outline: **Lecture 11. Instance-based & Probabilistic Models**
+
+    ---
+
+    - k-Nearest Neighbors (k-NN) & distance metrics.
+    - Probabilistic classification with Naive Bayes (Gaussian, Multinomial).
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 12. Hyperparameter Tuning & Model Selection**
+
+    ---
+
+    - Model Parameters vs. Hyperparameters.
+    - Hyperparameter search strategies: Grid Search, Random Search.
+    - Model comparison and selection workflows.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 13. Clustering Algorithms**
+
+    ---
+
+    - Centroid-based clustering: k-Means, k-Medoids.
+    - Density-based clustering: DBSCAN.
+    - Clustering evaluation with Silhouette Score.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 14. Dimensionality Reduction**
+
+    ---
+
+    - Principal Component Analysis (PCA).
+    - Non-linear dimensionality reduction & manifold learning with t-SNE.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+-   :material-book-open-page-variant-outline: **Lecture 15. ML Pipelines & Deployment**
+
+    ---
+
+    - Automating preprocessing & training with Scikit-learn Pipelines.
+    - Model serialization: Pickle, Joblib.
+    - API serving fundamentals & model deployment.
+
+    <!-- [[:material-file-document-outline: notes]](https://) &nbsp; [[:material-code-tags: code]](https://) -->
+
+    :octicons-clock-16: **`Pending`**
+
+</div>
 
 ## References
 

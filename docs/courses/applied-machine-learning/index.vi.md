@@ -1,5 +1,5 @@
 ---
-title: "Applied Machine Learning (AML)"
+title: "Học máy Ứng dụng (AML)"
 icon: material/brain
 url_img: "assets/images/ods_stickers.jpg"
 color: "#eca62f"
@@ -20,62 +20,201 @@ color: "#eca62f"
 
 ## Giới thiệu khóa học
 
-**Mô tả.** Khóa học cung cấp cái nhìn tổng quan và toàn diện về lĩnh vực Machine Learning (học máy - ML) từ lý thuyết nền tảng đến thực hành triển khai. Nội dung tập trung vào các kỹ thuật và thuật toán cốt lõi, giúp người học nắm vững quy trình khám phá, tiền xử lý dữ liệu và xây dựng mô hình một cách bài bản, có hệ thống. Bên cạnh lý thuyết, tài liệu hướng dẫn từng bước cách huấn luyện, tinh chỉnh và đánh giá mô hình ML hoàn chỉnh thông qua các ví dụ thực hành.
+**Mô tả.** Khóa học cung cấp cái nhìn toàn diện về Học máy (Machine Learning - ML), kết nối chặt chẽ giữa lý thuyết nền tảng và triển khai thực tế. Nội dung tập trung vào các kỹ thuật và thuật toán cốt lõi, giúp người học làm chủ quy trình phân tích khám phá dữ liệu, tiền xử lý và xây dựng mô hình một cách có hệ thống. Bên cạnh cơ sở lý thuyết, khóa học cung cấp hướng dẫn từng bước về huấn luyện, tinh chỉnh và đánh giá các mô hình ML đầu-cuối (end-to-end) thông qua thực hành trực tiếp.
 
-**Đối tượng.** Phù hợp với người mới bắt đầu làm quen với Trí tuệ nhân tạo (AI) và Học máy (ML). Ngoài ra, những người đã có kiến thức nền tảng có thể sử dụng tài liệu này như một nguồn tham khảo hệ thống và thực tiễn.
+**Đối tượng mục tiêu.** Được thiết kế dành cho người mới bắt đầu bước vào lĩnh vực Trí tuệ Nhân tạo (AI) và Học máy. Những người học đã có kiến thức nền tảng cũng có thể sử dụng bộ tài liệu này như một cẩm nang tham khảo có cấu trúc và giàu tính thực tiễn.
 
-**Cấu trúc.** Khóa học được thiết kế thành 5 module chính, đi từ nền tảng lý thuyết đến triển khai thực tế chi tiết trong [[syllabus](#aml-syllabus)]:
+**Cấu trúc nội dung.** Được tổ chức theo lộ trình liên tục từ các khái niệm nền tảng đến triển khai thực tế (production), bộ bài giảng bao gồm các chủ đề trọng tâm được trình bày chi tiết trong phần [[đề cương chi tiết](#aml-syllabus)]:
 
-- **Module 01. Tổng quan & Môi trường phát triển (Overview & Environment):** Nền tảng Machine Learning và thiết lập không gian làm việc.
-- **Module 02. Khám phá & Tiền xử lý dữ liệu (EDA & Preprocessing):** Phân tích khám phá dữ liệu, làm sạch và kỹ nghệ đặc trưng.
-- **Module 03. Học có giám sát (Supervised Learning):** Đánh giá & kiểm thử chéo, các họ thuật toán hồi quy - phân loại, và tinh chỉnh siêu tham số.
-- **Module 04. Học không giám sát (Unsupervised Learning):** Phân cụm dữ liệu và các kỹ thuật giảm chiều.
-- **Module 05. Đóng gói quy trình & Triển khai (Pipelines & Deployment):** Đóng gói quy trình tiền xử lý - huấn luyện với Pipelines và triển khai mô hình qua API.
+- **Nền tảng & Môi trường làm việc:** Phân loại các bài toán ML cốt lõi, cách mô hình hóa bài toán và thiết lập môi trường khoa học dữ liệu với Python.
+- **Khám phá & Kỹ thuật đặc trưng (EDA & Feature Engineering):** Phân tích khám phá dữ liệu, làm sạch dữ liệu và xây dựng đặc trưng.
+- **Học có giám sát (Supervised Learning):** Các độ đo đánh giá, kiểm định chéo (cross-validation), thuật toán hồi quy/phân loại và tinh chỉnh siêu tham số.
+- **Học không giám sát (Unsupervised Learning):** Các thuật toán phân cụm và kỹ thuật giảm chiều dữ liệu.
+- **Pipelines & Triển khai (Pipelines & Deployment):** Tự động hóa quy trình với Scikit-learn Pipelines và phục vụ mô hình (model serving) qua API.
 
 ## Bạn sẽ học được gì?
 
-Sau khi hoàn thành khóa học này, bạn có thể:
+Sau khi hoàn thành khóa học này, bạn sẽ có khả năng:
 
-- Nắm vững nguyên lý toán học và cơ chế hoạt động của các thuật toán cốt lõi: Linear Regression, Support Vector Machines (SVM), Decision Trees, k-Means Clustering.
-- Thành thạo kỹ thuật phân tích khám phá dữ liệu (EDA - Exploratory Data Analysis), làm sạch dữ liệu, xử lý mất cân bằng (imbalanced data) và kỹ thuật trích xuất đặc trưng (feature engineering).
-- Làm chủ quy trình xây dựng mô hình, kiểm thử chéo (cross-validation) và tinh chỉnh siêu tham số (hyperparameter tuning) từ dữ liệu thô đến đánh giá kết quả.
-- Triển khai thành thạo mô hình bằng Python cùng hệ sinh thái thư viện chuẩn: Scikit-learn, NumPy, Pandas, Matplotlib.
+- Nắm vững nguyên lý toán học và cơ chế hoạt động của các thuật toán ML cốt lõi: Hồi quy tuyến tính (Linear Regression), Máy vector hỗ trợ (SVM), Cây quyết định (Decision Trees) và Phân cụm k-Means.
+- Vận dụng thành thạo các kỹ thuật phân tích khám phá dữ liệu (EDA), làm sạch dữ liệu, xử lý mất cân bằng lớp và kỹ thuật đặc trưng (feature engineering).
+- Làm chủ quy trình xây dựng, kiểm định chéo và tinh chỉnh siêu tham số đầu-cuối từ dữ liệu thô đến bước đánh giá cuối cùng.
+- Triển khai thành thạo các mô hình bằng Python sử dụng hệ sinh thái thư viện khoa học tiêu chuẩn: Scikit-learn, NumPy, Pandas và Matplotlib.
 
 ## Yêu cầu tiên quyết
 
-Để tiếp cận nội dung thuận lợi, người học cần chuẩn bị:
+Để tiếp thu hiệu quả nhất nội dung khóa học, người học cần chuẩn bị các kiến thức nền tảng sau:
 
-- **Lập trình Python:** Nắm vững cấu trúc dữ liệu, vòng lặp, hàm và lập trình hướng đối tượng (OOP - Object-Oriented Programming) cơ bản; quen thuộc với NumPy và Pandas là một lợi thế.
-- **Toán học nền tảng:** Kiến thức cơ sở về đại số tuyến tính (ma trận, vector), giải tích (đạo hàm, gradient) và xác suất thống kê.
-- **Tư duy thực nghiệm:** Sẵn sàng đọc tài liệu kỹ thuật, tự chạy mã nguồn và phân tích kết quả thực nghiệm trên các bộ dữ liệu thực tế.
+- **Lập trình Python:** Quen thuộc với các cấu trúc dữ liệu cơ bản, vòng lặp, hàm và lập trình hướng đối tượng (OOP) cơ bản; đã từng làm việc với NumPy và Pandas là một lợi thế.
+- **Toán học nền tảng:** Có kiến thức cơ bản về đại số tuyến tính (ma trận, vector), giải tích (đạo hàm, gradient) và xác suất thống kê.
+- **Tư duy thực nghiệm:** Sẵn sàng đọc tài liệu kỹ thuật, trực tiếp chạy mã nguồn và phân tích kết quả thực nghiệm trên các bộ dữ liệu thực tế.
 
-## Khung chương trình { #aml-syllabus }
+## Đề cương chi tiết { #aml-syllabus }
 
-| Bài học | Trạng thái | Tài nguyên |
-| :------ | :--------: | :--------: |
-| ^^**Module 01. Tổng quan & Môi trường phát triển (Overview & Environment)**^^ | | |
-| **Bài 01. Nhập môn Machine Learning**<ul markdown="1"><li>Phân loại Machine Learning: Học có giám sát (Supervised), Không giám sát (Unsupervised) và Học tăng cường (Reinforcement Learning)</li><li>Định hình bài toán thực tế & các thách thức kỹ thuật cốt lõi (Problem formulation)</li></ul> | :material-clock-outline: | — |
-| **Bài 02. Lộ trình phát triển hệ thống ML**<ul markdown="1"><li>Vòng đời phát triển mô hình toàn diện (End-to-end ML lifecycle)</li><li>Ba trụ cột cốt lõi: Dữ liệu (Data), Mô hình (Model) và Hạ tầng tính toán (Compute)</li><li>Nhập môn vận hành học máy (MLOps - Machine Learning Operations)</li></ul> | :material-clock-outline: | — |
-| **Bài 03. Python cho Khoa học dữ liệu**<ul markdown="1"><li>Thiết lập môi trường làm việc: Anaconda, Jupyter, Google Colab và Kaggle</li><li>Hệ sinh thái thư viện cốt lõi: NumPy (đại số tuyến tính), Pandas (thao tác dữ liệu), Matplotlib & Seaborn (trực quan hóa)</li></ul> | :material-clock-outline: | — |
-| ^^**Module 02. Khám phá & Tiền xử lý dữ liệu (EDA & Preprocessing)**^^ | | |
-| **Bài 04. Phân tích khám phá dữ liệu (EDA - Exploratory Data Analysis)**<ul markdown="1"><li>Phân tích đơn biến & đa biến (Univariate & multivariate analysis)</li><li>Trực quan hóa phân phối dữ liệu & ma trận tương quan (Correlation matrix)</li><li>Chiến lược phân chia tập dữ liệu (Train/Val/Test) & kỹ thuật chống rò rỉ dữ liệu (Data Leakage)</li></ul> | :material-clock-outline: | — |
-| **Bài 05. Làm sạch & Tiền xử lý dữ liệu**<ul markdown="1"><li>Phát hiện & xử lý ngoại lai (Outlier handling)</li><li>Điền dữ liệu khuyết thiếu (Imputation) & khử trùng lặp dữ liệu (Deduplication)</li><li>Kỹ thuật xử lý mất cân bằng dữ liệu (Handling imbalanced data)</li></ul> | :material-clock-outline: | — |
-| **Bài 06. Kỹ nghệ đặc trưng (Feature Engineering)**<ul markdown="1"><li>Lựa chọn đặc trưng (Feature Selection): RFE (Recursive Feature Elimination), Độ quan trọng đặc trưng (Feature Importance)</li><li>Biến đổi & chuẩn hóa đặc trưng: Scaling (chuẩn hóa tỷ lệ), Encoding (mã hóa dữ liệu)</li><li>Tạo mới & trích xuất đặc trưng (Feature creation & extraction)</li></ul> | :material-clock-outline: | — |
-| ^^**Module 03. Học có giám sát (Supervised Learning)**^^ | | |
-| **Bài 07. Đánh giá mô hình & Kiểm thử chéo**<ul markdown="1"><li>Đánh đổi Độ chệch - Phương sai (Bias-Variance Tradeoff) & Đường cong học tập (Learning Curves)</li><li>Chiến lược kiểm thử chéo (Cross-validation): K-Fold, Stratified K-Fold</li><li>Hệ thống độ đo Hồi quy (MAE, MSE, RMSE, $R^2$) & Phân loại (Confusion Matrix, Precision, Recall, F1-Score, ROC-AUC, PR-AUC)</li></ul> | :material-clock-outline: | — |
-| **Bài 08. Các mô hình tuyến tính (Linear Models)**<ul markdown="1"><li>Hồi quy tuyến tính (Linear Regression) & Hồi quy Logistic</li><li>Phương pháp tối ưu hóa: Gradient Descent, Phương trình chuẩn (Normal Equation)</li><li>Kiểm soát chính quy hóa (Regularization): Ridge (L2), Lasso (L1), Elastic Net</li></ul> | :material-clock-outline: | — |
-| **Bài 09. Máy vector hỗ trợ (Support Vector Machines - SVM)**<ul markdown="1"><li>Nguyên lý tối ưu lề phân lớp: Biên cứng (Hard Margin) & Biên mềm (Soft Margin)</li><li>Thủ thuật hạt nhân (Kernel Trick) & giải quyết bài toán phi tuyến (Non-linear classification)</li></ul> | :material-check-circle: | [[notes]({{ config.site_url }}{{ links.aml.les09 }})] [[code]({{ config.site_url }}{{ links.aml.les09 }}#implementation)] |
-| **Bài 10. Các mô hình dạng cây (Tree-based Models)**<ul markdown="1"><li>Cấu trúc & thuật toán cây quyết định (Decision Tree): CART, ID3</li><li>Học kết hợp (Ensemble Learning): Random Forest, Gradient Boosting</li><li>Kiểm soát hiện tượng quá khớp (Overfitting) & chiến lược cắt tỉa cây (Pruning)</li></ul> | :material-check-circle: | [[notes]({{ config.site_url }}{{ links.aml.les10 }})] |
-| **Bài 11. Mô hình dựa trên mẫu & Mô hình xác suất**<ul markdown="1"><li>Thuật toán láng giềng gần nhất (k-NN - k-Nearest Neighbors) & các độ đo khoảng cách (Distance metrics)</li><li>Phân loại xác suất với Naive Bayes (Gaussian, Multinomial)</li></ul> | :material-clock-outline: | — |
-| **Bài 12. Tinh chỉnh siêu tham số & Lựa chọn mô hình**<ul markdown="1"><li>Phân biệt Tham số mô hình (Parameters) & Siêu tham số (Hyperparameters)</li><li>Chiến lược tìm kiếm siêu tham số: Grid Search, Random Search</li><li>Quy trình so sánh và lựa chọn mô hình tối ưu (Model Selection)</li></ul> | :material-clock-outline: | — |
-| ^^**Module 04. Học không giám sát (Unsupervised Learning)**^^ | | |
-| **Bài 13. Các thuật toán phân cụm (Clustering Algorithms)**<ul markdown="1"><li>Phân cụm dựa trên trọng tâm (Centroid-based): k-Means, k-Medoids</li><li>Phân cụm dựa trên mật độ (Density-based): DBSCAN</li><li>Đánh giá chất lượng phân cụm với hệ số Silhouette (Silhouette Score)</li></ul> | :material-clock-outline: | — |
-| **Bài 14. Giảm chiều dữ liệu (Dimensionality Reduction)**<ul markdown="1"><li>Phân tích thành phần chính (PCA - Principal Component Analysis)</li><li>Giảm chiều phi tuyến & học đa tạp với t-SNE (t-Distributed Stochastic Neighbor Embedding)</li></ul> | :material-clock-outline: | — |
-| ^^**Module 05. Đóng gói quy trình & Triển khai (Pipelines & Deployment)**^^ | | |
-| **Bài 15. Đóng gói quy trình & Triển khai mô hình**<ul markdown="1"><li>Tự động hóa luồng tiền xử lý & huấn luyện với Scikit-learn Pipelines</li><li>Tuần tự hóa và lưu trữ mô hình (Model serialization): Pickle, Joblib</li><li>Cơ bản về phục vụ mô hình qua API (API Serving) & triển khai hệ thống</li></ul> | :material-clock-outline: | — |
+<div class="grid cards" markdown>
+
+-   :material-book-open-page-variant-outline: **Bài 01. Giới thiệu về Học máy (Introduction to Machine Learning)**
+
+    ---
+
+    - Phân loại ML: Học có giám sát (Supervised), Học không giám sát (Unsupervised) và Học tăng cường (Reinforcement Learning).
+    - Mô hình hóa bài toán & các thách thức kỹ thuật cốt lõi.
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 02. Lộ trình phát triển hệ thống ML (ML Development Roadmap)**
+
+    ---
+
+    - Vòng đời phát triển ML đầu-cuối (End-to-end ML lifecycle).
+    - Ba trụ cột cốt lõi: Dữ liệu (Data), Mô hình (Model) và Hạ tầng tính toán (Compute).
+    - Kiến thức nền tảng về MLOps (Machine Learning Operations).
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 03. Python cho Khoa học Dữ liệu (Python for Data Science)**
+
+    ---
+
+    - Thiết lập môi trường: Anaconda, Jupyter, Google Colab và Kaggle.
+    - Hệ sinh thái cốt lõi: NumPy (đại số tuyến tính), Pandas (xử lý dữ liệu), Matplotlib & Seaborn (trực quan hóa dữ liệu).
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 04. Phân tích Khám phá Dữ liệu (EDA)**
+
+    ---
+
+    - Phân tích đơn biến (univariate) & đa biến (multivariate).
+    - Trực quan hóa phân phối & ma trận tương quan (correlation matrix).
+    - Chiến lược chia tách dữ liệu (Train/Val/Test) & phòng tránh rò rỉ dữ liệu (data leakage).
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 05. Làm sạch & Tiền xử lý Dữ liệu**
+
+    ---
+
+    - Phát hiện & xử lý điểm ngoại lai (outliers).
+    - Điền khuyết dữ liệu (imputation) & loại bỏ bản ghi trùng lặp.
+    - Các kỹ thuật xử lý mất cân bằng lớp (class imbalance).
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 06. Kỹ thuật Đặc trưng (Feature Engineering)**
+
+    ---
+
+    - Lựa chọn đặc trưng: RFE (Recursive Feature Elimination), Độ quan trọng đặc trưng (Feature Importance).
+    - Biến đổi đặc trưng: Chuẩn hóa tỷ lệ (Scaling), Mã hóa biến phân loại (Encoding).
+    - Tạo mới & trích xuất đặc trưng (Feature creation & extraction).
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 07. Đánh giá Mô hình & Kiểm định Chéo**
+
+    ---
+
+    - Đánh đổi Độ chệch - Phương sai (Bias-Variance Tradeoff) & Đường cong học tập (Learning Curves).
+    - Chiến lược kiểm định chéo: K-Fold, Stratified K-Fold.
+    - Các độ đo đánh giá: Bài toán Hồi quy (MAE, MSE, RMSE, $R^2$) & Phân loại (Confusion Matrix, Precision, Recall, F1-Score, ROC-AUC, PR-AUC).
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 08. Các Mô hình Tuyến tính (Linear Models)**
+
+    ---
+
+    - Hồi quy Tuyến tính (Linear Regression) & Hồi quy Logistic (Logistic Regression).
+    - Phương pháp tối ưu hóa: Gradient Descent, Phương trình chuẩn (Normal Equation).
+    - Điều chuẩn (Regularization): Ridge (L2), Lasso (L1), Elastic Net.
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 09. Máy Vector Hỗ trợ (SVM)**
+
+    ---
+
+    - Nguyên lý Lề cứng (Hard Margin) & Lề mềm (Soft Margin).
+    - Thủ thuật hạt nhân (Kernel Trick) & phân loại phi tuyến.
+
+    [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://)
+
+-   :material-book-open-page-variant-outline: **Bài 10. Các Mô hình Dựa trên Cây (Tree-based Models)**
+
+    ---
+
+    - Kiến trúc Cây quyết định: CART, ID3.
+    - Học tập tổ hợp (Ensemble learning): Random Forest, Gradient Boosting.
+    - Kiểm soát quá khớp (Overfitting) & chiến lược cắt tỉa cây (pruning).
+
+    [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://)
+
+-   :material-book-open-page-variant-outline: **Bài 11. Mô hình Dựa trên Cá thể & Xác suất**
+
+    ---
+
+    - Thuật toán k-Láng giềng gần nhất (k-NN) & các độ đo khoảng cách.
+    - Phân loại xác suất với Naive Bayes (Gaussian, Multinomial).
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 12. Tinh chỉnh Siêu tham số & Lựa chọn Mô hình**
+
+    ---
+
+    - Tham số mô hình (Parameters) vs. Siêu tham số (Hyperparameters).
+    - Chiến lược tìm kiếm siêu tham số: Grid Search, Random Search.
+    - Quy trình so sánh và lựa chọn mô hình tối ưu.
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 13. Các Thuật toán Phân cụm (Clustering Algorithms)**
+
+    ---
+
+    - Phân cụm dựa trên tâm cụm: k-Means, k-Medoids.
+    - Phân cụm dựa trên mật độ: DBSCAN.
+    - Đánh giá chất lượng phân cụm với chỉ số Silhouette Score.
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 14. Giảm Chiều Dữ liệu (Dimensionality Reduction)**
+
+    ---
+
+    - Phân tích Thành phần Chính (PCA).
+    - Giảm chiều phi tuyến & học đa tạp (manifold learning) với t-SNE.
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+
+-   :material-book-open-page-variant-outline: **Bài 15. ML Pipelines & Triển khai Mô hình**
+
+    ---
+
+    - Tự động hóa tiền xử lý & huấn luyện với Scikit-learn Pipelines.
+    - Đóng gói và lưu trữ mô hình (Serialization): Pickle, Joblib.
+    - Nguyên lý xây dựng API phục vụ mô hình (API serving) & triển khai thực tế.
+
+    <!-- [[:material-file-document-outline: bài giảng]](https://) &nbsp; [[:material-code-tags: mã nguồn]](https://) -->
+    :octicons-clock-16: **`Đang cập nhật`**
+</div>
 
 ## Tài liệu tham khảo
 
-Nội dung khóa học được tham khảo, tổng hợp và hệ thống hóa từ các giáo trình kinh điển cùng nguồn tài liệu học thuật uy tín trong lĩnh vực học máy, bao gồm nền tảng thống kê và trực giác thuật toán [@james2021introduction], lý thuyết xác suất chuyên sâu [@bishop2006pattern], hệ thống bài giảng tối ưu hóa của Stanford [@ng2000cs229], cũng như tư duy kỹ thuật triển khai ML Pipelines trong thực tế [@geron2022hands].
+Nội dung khóa học được tham khảo, tổng hợp và hệ thống hóa từ các giáo trình kinh điển cùng các nguồn học liệu uy tín trong lĩnh vực Học máy, bao gồm nền tảng thống kê và trực giác thuật toán [@james2021introduction], lý thuyết xác suất nâng cao [@bishop2006pattern], chuỗi bài giảng tối ưu hóa của Đại học Stanford [@ng2000cs229], và các kỹ thuật triển khai hệ thống ML trong thực tế [@geron2022hands].
 
 \bibliography

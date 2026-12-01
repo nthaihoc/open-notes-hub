@@ -589,7 +589,7 @@ print(f"SGD Linear SVM | Test Accuracy: {svm_sgd.score(X_test_std, y_test):.2%}"
     * **Dữ liệu vừa và nhỏ ($m < 50{,}000$), cần biên phi tuyến phức tạp:** Ưu tiên dùng `SVC(kernel="rbf")` trên nền tảng `LIBSVM`.
     * **Dữ liệu lớn hoặc luồng dữ liệu trực tuyến (streaming data):** Chuyển sang `SGDClassifier(loss="hinge")` hoặc `LinearSVC` trên nền tảng `LIBLINEAR` để tối ưu tốc độ và tài nguyên bộ nhớ.
 
-<!-- ## Appendix A: Quadratic Programming
+## Appendix A: Quadratic Programming
 ---
 Một bộ giải quy hoạch toàn phương (Quadratic Programming - QP) tiêu chuẩn không biết khái niệm siêu mặt phẳng hay biên lề; nó chỉ nhận đầu vào theo một khuôn mẫu ma trận cố định:
 
@@ -817,8 +817,9 @@ $$
 \end{aligned}
 \tag{32}
 \end{equation}
-$$ -->
+$$
 
 ## References
 ---
+
 \bibliography
