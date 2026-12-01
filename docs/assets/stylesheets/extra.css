@@ -43,9 +43,12 @@
   border-color: var(--md-accent-fg-color);
 }
 
-
 .md-typeset ul > li::marker {
   color: var(--md-primary-fg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset ul > li::marker {
+  color: var(--md-accent-fg-color);
 }
 
 .md-typeset hr {
@@ -54,7 +57,7 @@
   background-image: linear-gradient(
     to right,
     transparent,
-    var(--md-primary-fg-color),
+    var(--md-accent-fg-color),
     transparent
   );
   margin: 0;
