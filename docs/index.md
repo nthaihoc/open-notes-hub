@@ -1,4 +1,5 @@
 ---
+template: hero.html
 hide:
   - navigation
   - feedback
@@ -9,13 +10,11 @@ img_credit_url: "https://ods.ai"
 img_credit_prefix: "Image courtesy of"
 ---
 
-{% include 'includes/hero.html' %}
-
 <div style="text-align: center; width: 100%;">
 
-  <h1 class="hero-title"><a href="https://nthaihoc.github.io/open-notes-hub">OpenNotesHub</a></h1>
+  <h1 class="hero-title"><a href="https://nthaihoc.github.io/open-notes-hub/">OpenNotesHub</a></h1>
 
-  <p class="hero-slogan">
+  <p class="hero-slogan" style="margin-bottom: 0.9rem;">
     A curated digital garden for AI Engineering, Course Notes &amp; Technical Knowledge.
   </p>
 
@@ -25,20 +24,18 @@ img_credit_prefix: "Image courtesy of"
     <a href="https://scikit-learn.org/"><img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white" alt="scikit-learn"></a>
     <a href="https://mlflow.org"><img src="https://img.shields.io/badge/MLflow-0194E2?style=flat&logo=mlflow&logoColor=white" alt="MLFlow"></a>
   </div>
-  <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; line-height: 0; width: 100%; margin-bottom: 24px;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; line-height: 0; width: 100%; margin-bottom: 36px;">
     <a href="https://jupyter.org"><img src="https://img.shields.io/badge/Jupyter-F37626?style=flat&logo=jupyter&logoColor=white" alt="Jupyter"></a>
     <a href="https://colab.research.google.com"><img src="https://img.shields.io/badge/Google_Colab-F9AB00?style=flat&logo=googlecolab&logoColor=white" alt="Google Colab"></a>
     <a href="https://git-scm.com/"><img src="https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white" alt="Git"></a>
     <a href="https://github.com/features/actions"><img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat&logo=githubactions&logoColor=white" alt="GitHub Actions"></a>
     <a href="https://ubuntu.com/download"><img src="https://img.shields.io/badge/Ubuntu-E95420?style=flat&logo=ubuntu&logoColor=white" alt="Ubuntu"></a>
-    <a href="https://www.mkdocs.org/"><img src="https://img.shields.io/badge/MkDocs-526CFE?style=flat&logo=materialformkdocs&logoColor=white" alt="MkDocs"></a>
+    <a href="https://zensical.org/"><img src="https://img.shields.io/badge/Zensical-526CFE?style=flat&logo=materialformkdocs&logoColor=white" alt="Zensical"></a>
   </div>
 
 </div>
 
-<p style="text-align: justify;">
-  <b>OpenNotesHub</b> is an open-source digital garden where I systematize and document my continuous learning journey in Artificial Intelligence (AI). It serves as a centralized repository for structured lecture notes, mathematical foundations, and practical software engineering references. Whether you are exploring <b>Machine Learning</b>, diving into <b>Computer Vision</b>, or building <b>LLM applications</b>, you will find valuable resources to support your own journey.
-</p>
+**OpenNotesHub** is an open-source digital garden where I systematize and document my continuous learning journey in Artificial Intelligence (AI). It serves as a centralized repository for structured lecture notes, mathematical foundations, and practical software engineering references. Whether you are exploring **Machine Learning**, diving into **Computer Vision**, or building **LLM applications**, you will find valuable resources to support your own journey.
 
 ## Pillars of Knowledge
 
@@ -48,11 +45,11 @@ img_credit_prefix: "Image courtesy of"
 
     ---
 
-    **:material-notebook-edit-outline: Course Notes** 
+    **:material-notebook-edit-outline: Course Notes**
 
     Transforming complexity into simplicity. Converting in-depth academic notes into the most intuitive and accessible lessons.
 
-    [![Lecture Notes](https://img.shields.io/badge/Lecture_Notes-30%2B-0ea5e9?style=flat&labelColor=0369a1&logo=readthedocs&logoColor=white)]({{config.site_url}}{{links.courses}})
+    [![Lecture Notes](https://img.shields.io/badge/Lecture_Notes-30%2B-0ea5e9?style=flat&labelColor=0369a1&logo=readthedocs&logoColor=white)](courses/)
 
 -   ![Knowledge Base Cover](https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=800&h=400&fit=crop)
 
@@ -62,7 +59,7 @@ img_credit_prefix: "Image courtesy of"
 
     Systematizing thought. A clearly structured, multi-disciplinary network that supports quick lookups and shapes long-term research thinking.
 
-    [![Topics](https://img.shields.io/badge/Topics-30%2B-10b981?style=flat&labelColor=047857&logo=gitbook&logoColor=white)](https://)
+    [![Topics](https://img.shields.io/badge/Topics-30%2B-10b981?style=flat&labelColor=047857&logo=gitbook&logoColor=white)](knowledge-base/)
 
 -   ![Resources Cover](https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&h=400&fit=crop)
 
@@ -72,27 +69,22 @@ img_credit_prefix: "Image courtesy of"
 
     A curated repository of valuable materials, closely tracking core technology trends and the evolution of Artificial Intelligence.
 
-    [![Resources](https://img.shields.io/badge/Resources-30%2B-f97316?style=flat&labelColor=c2410c&logo=awesomelists&logoColor=white)](https://)
+    [![Resources](https://img.shields.io/badge/Resources-30%2B-f97316?style=flat&labelColor=c2410c&logo=awesomelists&logoColor=white)](resources/)
+
 </div>
 
 ## Contributing
 
-<p style="text-align: justify;">
-  Contributions from the community are warmly welcomed! Whether you are fixing a typo, clarifying a mathematical derivation, adding code examples, or expanding an existing topic, every improvement helps make this resource better. Please check out <a href="https://github.com/nthaihoc/open-notes-hub/blob/main/README.md#contributing"><b>How to Contribute</b></a> in the repository.
-</p>
+Contributions from the community are warmly welcomed! Whether you are fixing a typo, clarifying a mathematical derivation, adding code examples, or expanding an existing topic, every improvement helps make this resource better. Please check out [**How to Contribute**](https://github.com/nthaihoc/open-notes-hub/blob/main/README.md#contributing) in the repository.
 
 <div class="grid cards" markdown>
 
-  - :material-card-account-mail-outline: **Let's Keep in Touch**
+-   :material-card-account-mail-outline: **Let's Keep in Touch**
 
     ---
 
-    - :fontawesome-brands-github: Follow open-source projects on [$@$Github](https://github.com/nthaihoc/open-notes-hub).
-  
-    - :material-web: Follow my personal work on my [$@$Portfolio](https://nthaihoc.github.io/open-notes-hub/about-me).
-  
-    - :material-email-outline: Drop me an [$@$Email](mailto:nthoc.ictu@gmail.com).
+    - :fontawesome-brands-github: Follow open-source projects on [GitHub](https://github.com/nthaihoc/open-notes-hub).
+    - :material-web: Follow my personal work on my [Portfolio](https://nthaihoc.github.io/open-notes-hub/about-me/).
+    - :material-email-outline: Drop me an [Email](mailto:nthoc.ictu@gmail.com).
 
 </div>
-
----

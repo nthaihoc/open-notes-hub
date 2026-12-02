@@ -9,16 +9,29 @@
 
 /* heading setting and paragraph formatting */
 
+.md-typeset {
+  font-size: 0.8rem; 
+}
+
 .md-typeset p {
   text-align: left;
 }
 
-.md-typeset h1,
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.7rem;
+}
+
+.md-typeset .footnote {
+  font-size: 0.7rem;
+}
+
+/* .md-typeset h1,
 .md-typeset h2,
 .md-typeset h3 {
   color: var(--md-default-fg-color);
   font-weight: 700;
-}
+} */
 
 .md-typeset .md-content__button {
   margin-bottom: 0.5rem;
@@ -31,7 +44,6 @@
 /* link settings, footnote, items and hover effects for links in the markdown */
 
 .md-typeset a {
-  font-weight: 600;
   color: var(--md-typeset-a-color);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -41,10 +53,6 @@
 .md-typeset a:hover {
   color: var(--md-accent-fg-color);
   border-color: var(--md-accent-fg-color);
-}
-
-.md-typeset ul > li::marker {
-  color: var(--md-primary-fg-color);
 }
 
 [data-md-color-scheme="slate"] .md-typeset ul > li::marker {
@@ -61,41 +69,6 @@
     transparent
   );
   margin: 0;
-}
-
-.md-footer__title {
-  font-size: 16px;
-  font-weight: 500;
-}
-
-/* markdown settings for admonitions, highlights, and badges */
-
-.md-typeset .admonition {
-  font-size: 15px;
-  border-radius: 6px;
-  border-left-width: 4px;
-}
-
-.md-typeset mark {
-  color: #15803d;
-  background-color: #f0fdf4;
-  padding: 0.12rem 0.25rem;
-  border-radius: 4px;
-}
-
-.md-typeset ins {
-  text-decoration: none;
-  font-style: normal;
-  font-weight: 500;
-  color: #b91c1c;
-  background-color: #fef2f2;
-  padding: 0.12rem 0.25rem;
-  border-radius: 4px;
-}
-
-.md-typeset ins.critic {
-  color: #6b21a8;
-  background-color: #faf5ff;
 }
 
 /* table settings for markdown tables without any class attribute, including width, padding, colors, and hover effects */
@@ -237,18 +210,19 @@
 
 .md-typeset .hero-slogan,
 .page-banner__quote {
-  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
   line-height: 1.6;
   color: var(--md-default-fg-color--light);
   max-width: 650px;
 }
 
 .md-typeset .hero-slogan {
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
   margin: 0 auto 1.5rem;
   text-align: center;
 }
 
 .page-banner__quote {
+  font-size: clamp(0.8rem, 1.2vw, 0.85rem);
   font-style: italic;
   margin: 0;
   text-align: left;

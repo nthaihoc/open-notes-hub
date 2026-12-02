@@ -1,11 +1,10 @@
 ---
+template: banner.html
 title: "Applied Machine Learning (AML)"
 icon: material/brain
 url_img: "assets/images/ods_stickers.jpg"
 color: "#eca62f"
 ---
-
-{% include 'includes/banner.html' %}
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; line-height: 0; width: 100%; margin: 12px 0;">
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python"></a>

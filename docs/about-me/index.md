@@ -78,19 +78,18 @@ hide:
 
 👋 Hello! I am **Nguyen Thai Hoc**, an **AI Research Engineer** with a core focus on **Computer Vision** and **Machine Learning**.
 
-My AI journey began in 2023 with undergraduate research at [University of Information and Communication Technology (ICTU)](https://ictu.edu.vn) under the mentorship of [**Dr. Xuan-Thi Tran**](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate)[^ttxuan]. I then joined the [Institute of Applied Science and Technology (IAST)](https://iast.ictu.edu.vn), progressing from a Computer Vision Intern (August 2023) to an official AI Engineer (August 2024) under the guidance of [**Dr. Xuan-Lam Dinh**](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate)[^dxlam] and [**Dr. Van-Khanh Tran**](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi)[^tvkhanh], building practical AI solutions for **Healthcare** (medical imaging) and **Education** (speech processing and pronunciation assessment) alongside academic research.
+My AI journey began in 2023 with undergraduate research at [University of Information and Communication Technology (ICTU)](https://ictu.edu.vn) under the mentorship of [Dr. Xuan-Thi Tran](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate)[^ttxuan]. I then joined the [Institute of Applied Science and Technology (IAST)](https://iast.ictu.edu.vn), progressing from a Computer Vision Intern (August 2023) to an official AI Engineer (August 2024) under the guidance of [Dr. Xuan-Lam Dinh](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate)[^dxlam] and [Dr. Van-Khanh Tran](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi)[^tvkhanh], building practical AI solutions for **Healthcare** (medical imaging) and **Education** (speech processing and pronunciation assessment) alongside academic research.
 
 In 2026, I graduated from the **AI IN ACTION** intensive training program at **VinUniversity** (including a two-month hands-on engineering stint at **VinSmart Future**), sharpening my ability to architect and deliver production-ready AI systems. Currently, I am actively expanding into **Large Language Models (LLMs)**, **Vision-Language Models (VLMs)**, and **MLOps/LLMOps** to master the end-to-end model lifecycle. To me, AI is more than just algorithms-it is a tool to solve real-world problems cleanly and create lasting impact.
 
 [^ttxuan]: Deputy Director, International Training Institute - ICTU.
-[^dxlam]: Director, Institute of Applied Science and Technology (IAST) – ICTU.
+[^dxlam]: Director, Institute of Applied Science and Technology – ICTU.
 [^tvkhanh]: Director, Institute of Artificial Intelligence – ICTU.
 
 ## News
 
-- **[11/2026]** Delivered an oral presentation on Drug-Drug Interaction prediction at the **5th International Conference on Advances in Information and Communication Technology (ICTA 2026)** in Ha Long.
 - **[10/2026]** Graduated from the AI IN ACTION intensive training program at VinUniversity, including a two-month hands-on engineering stint at VinSmart Future.
-- **[09/2026]** One research paper accepted for publication at the **5th International Conference on Advances in Information and Communication Technology (ICTA 2026)** in Ha Long.
+- **[09/2026]** One research paper accepted for publication at the **5th International Conference on Advances in Information and Communication Technology (ICTA 2026)** in Hai Phong.
 - **[05/2026]** Admitted to the second cohort of the AI IN ACTION training program at **VinUniversity**.
 - **[08/2024]** Promoted to official AI Engineer at [IAST](https://iast.ictu.edu.vn).
 - **[07/2024]** Two research papers accepted for publication and oral presentation at the 3rd International Conference on Advances in Information and Communication Technology (ICTA 2024) in Phu Tho.
