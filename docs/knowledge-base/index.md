@@ -1,12 +1,11 @@
 ---
+template: banner.html
 title: "Knowledge Base"
 url_img: "assets/images/ods_stickers.jpg"
 quote:
   - "Live as if you were to die tomorrow. Learn as if you were to live forever"
   - "Dreams don't work unless you do"
 ---
-
-{% include 'includes/banner.html' %}
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; line-height: 0; width: 100%; margin: 12px 0;">
   <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python"></a>

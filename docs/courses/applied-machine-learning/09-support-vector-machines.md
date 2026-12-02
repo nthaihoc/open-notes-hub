@@ -1,4 +1,5 @@
 ---
+template: banner.html
 title: "Support Vector Machines"
 url_img: assets/images/aml_l08_banner.png
 tags:
@@ -7,8 +8,6 @@ tags:
   - optimization
   - svm
 ---
-
-{% include "includes/banner.html" %}
 
 ## Theoretical Foundations
 
@@ -103,7 +102,7 @@ $$
 \end{equation}
 $$
 
-Cả bài toán Hard-margin và Soft-margin đều là bài toán quy hoạch lồi bậc hai với các ràng buộc tuyến tính. Để tìm nghiệm tối ưu cho dạng bài toán này, ta sử dụng kỹ thuật **Quadratic Programming (QP)**. Chi tiết cách thiết lập ma trận đầu vào cho bộ giải QP được trình bày ở [Appendix A](#appendix-a-quadratic-programming).
+Cả bài toán Hard-margin và Soft-margin đều là bài toán quy hoạch lồi bậc hai với các ràng buộc tuyến tính. Để tìm nghiệm tối ưu cho dạng bài toán này, ta sử dụng kỹ thuật **Quadratic Programming (QP)**. Chi tiết cách thiết lập ma trận đầu vào cho bộ giải QP được trình bày ở [Appendix A](#appendix-a).
 
 ### Dual Problem
 
@@ -129,7 +128,7 @@ $$
 
 Lúc này bài toán trở thành một trò chơi đối kháng **min-max**, cực tiểu hóa $\mathcal{L}$ theo các biến gốc $(\mathbf{w}, b, \boldsymbol{\xi})$ và cực đại hóa $\mathcal{L}$ theo các nhân tử đối ngẫu $(\boldsymbol{\alpha}, \boldsymbol{\mu})$.
 
-**Áp dụng điều kiện tối ưu KKT (Karush-Kuhn-Tucker):** Tại điểm yên ngựa tối ưu, đạo hàm riêng của $\mathcal{L}$ theo từng biến gốc phải triệt tiêu bằng $0$ (chi tiết khai triển xem tại [Appendix B](#appendix-b-kkt-with-dual-problem)):
+**Áp dụng điều kiện tối ưu KKT (Karush-Kuhn-Tucker):** Tại điểm yên ngựa tối ưu, đạo hàm riêng của $\mathcal{L}$ theo từng biến gốc phải triệt tiêu bằng $0$ (chi tiết khai triển xem tại [Appendix B](#appendix-b)):
 
 - **Đạo hàm theo $\mathbf{w}$:**
 
@@ -366,7 +365,7 @@ Sau khi đã nắm vững nền tảng toán học của bài toán tối ưu l�
 
 **Thiết lập môi trường & Nạp dữ liệu.** Đầu tiên, ta nạp các thư viện tính toán khoa học cốt lõi cùng các công cụ tiền xử lý, mô hình hóa và đánh giá từ `scikit-learn`:
 
-```python linenums="1" exec="1" session="svm" source="material-block" result="text"
+```py linenums="1" exec="1" session="svm" source="material-block" result="text"
 import io  # markdown-exec: hide
 import base64  # markdown-exec: hide
 
@@ -589,8 +588,9 @@ print(f"SGD Linear SVM | Test Accuracy: {svm_sgd.score(X_test_std, y_test):.2%}"
     * **Dữ liệu vừa và nhỏ ($m < 50{,}000$), cần biên phi tuyến phức tạp:** Ưu tiên dùng `SVC(kernel="rbf")` trên nền tảng `LIBSVM`.
     * **Dữ liệu lớn hoặc luồng dữ liệu trực tuyến (streaming data):** Chuyển sang `SGDClassifier(loss="hinge")` hoặc `LinearSVC` trên nền tảng `LIBLINEAR` để tối ưu tốc độ và tài nguyên bộ nhớ.
 
+<a id="appendix-a"></a>
 ## Appendix A: Quadratic Programming
----
+
 Một bộ giải quy hoạch toàn phương (Quadratic Programming - QP) tiêu chuẩn không biết khái niệm siêu mặt phẳng hay biên lề; nó chỉ nhận đầu vào theo một khuôn mẫu ma trận cố định:
 
 $$
@@ -709,8 +709,8 @@ Trong đó bộ 4 tham số đầu vào được định nghĩa chặt chẽ nh�
 
 Khi nạp bộ tham số $(\mathbf{H}, \mathbf{f}, \mathbf{A}, \mathbf{b}_{qp})$ này vào các thư viện tối ưu như `CVXOPT`, bộ giải sẽ trả về vector nghiệm $\mathbf{p}^*$. Từ đó, phần tử đầu tiên chính là hệ số chặn $b^*$ và $d$ phần tử còn lại là vector trọng số $\mathbf{w}^*$. Cách thiết lập tương tự cũng được mở rộng cho Soft-margin SVM bằng cách nối thêm $m$ biến bù $\xi_i$ vào vector ẩn $\mathbf{p}$.
 
+<a id="appendix-b"></a>
 ## Appendix B: KKT with Dual Problem
----
 
 Để chuẩn bị cho việc lấy đạo hàm riêng, ta phá ngoặc ****phương trình** 4** và gom nhóm các hạng tử theo từng biến gốc $(\mathbf{w}, b, \boldsymbol{\xi})$:
 
@@ -809,6 +809,8 @@ $$
 
 Thế ****phương trình** 31** vào ****phương trình** 30**, ta thu được hàm mục tiêu đối ngẫu hoàn chỉnh $W(\boldsymbol{\alpha})$:
 
+vi du ta co VLM ...
+
 $$
 \begin{equation}
 \begin{aligned}
@@ -820,6 +822,3 @@ $$
 $$
 
 ## References
----
-
-\bibliography

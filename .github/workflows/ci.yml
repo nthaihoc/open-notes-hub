@@ -1,43 +1,62 @@
-name: ci
+name: CI/CD
 
 on:
   push:
     branches:
-      - master
+      - main
+  pull_request:
+    branches:
       - main
 
 permissions:
   contents: write
 
 jobs:
-  deploy:
+  build:
+    name: Build Static Site
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
-
-      - uses: actions/cache@v4
-        with:
-          key: mkdocs-material-v2-${{ env.cache_id }}
-          path: .cache
-          restore-keys: |
-            mkdocs-material-
+          cache: "pip"
 
       - name: Install dependencies
         run: |
-          pip install --upgrade pip
+          python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Deploy MkDocs
-        run: mkdocs gh-deploy --force
-        env:
-          CI: true
-          NO_MKDOCS_2_WARNING: 1
-          MKDOCS_GIT_COMMITTERS_APIKEY: ${{ secrets.MKDOCS_TOKEN }}
+      - name: Build with Zensical
+        run: zensical build --clean
+
+      - name: Upload site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zensical-site
+          path: site/
+          retention-days: 1
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: zensical-site
+          path: site/
+
+      - name: Publish to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          force_orphan: true

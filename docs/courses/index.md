@@ -1,12 +1,11 @@
 ---
+template: banner.html
 title: Course Notes
 hide:
 url_img: "assets/images/ods_stickers.jpg"
 quote:
   - "Live as if you were to die tomorrow. Learn as if you were to live forever."
 ---
-
-{% include 'includes/banner.html' %}
 
 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; line-height: 0; width: 100%; margin-bottom: 6px;">
   <a href="https://www.python.org"><img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python"></a>
