@@ -227,6 +227,10 @@ To get the most out of this course, learners should prepare the following founda
 
 ## References
 
-The course content is referenced, synthesized, and systematized from classic textbooks and reputable academic resources in Machine Learning, covering statistical foundations and algorithmic intuition [@james2021introduction], advanced probabilistic theory [@bishop2006pattern], Stanford's optimization lecture series [@ng2000cs229], and practical engineering patterns for deploying ML pipelines [@geron2022hands].
+The course content is referenced, synthesized, and systematized from classic textbooks and reputable academic resources in Machine Learning, covering statistical foundations and algorithmic intuition ([James et al., 2021](#references))[^james], advanced probabilistic theory ([Bishop et al., 2006](#references))[^bishop], Stanford's optimization lecture series ([Ng et al., 2000](#references))[^ng], and practical engineering patterns for deploying ML pipelines ([Géron et al., 2022](#references))[^geron].
 
-\bibliography
+[^james]: James, G., Witten, D., Hastie, T., & Tibshirani, R. (2021). *An Introduction to Statistical Learning* (2nd ed.). Springer.
+[^bishop]: Bishop, C. M. (2006). *Pattern Recognition and Machine Learning*. Springer.
+[^ng]: Ng, A. Y. (2000). *Machine Learning*. Stanford University.
+[^geron]: Géron, A. (2022). *Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow* (3rd ed.). O'Reilly Media.
+

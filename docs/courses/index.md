@@ -43,5 +43,3 @@ All contributions to improve the content or report technical errors are highly a
 - **Email:** [thaihoc.ictu@gmail.com](mailto:thaihoc.ictu@gmail.com)
 - **Report Issue:** [github.com/nthaihoc/open-notes-hub/issues](https://github.com/nthaihoc/open-notes-hub/issues)
 - **Pull Request:** [github.com/nthaihoc/open-notes-hub/pulls](https://github.com/nthaihoc/open-notes-hub/pulls)
-
----

@@ -157,7 +157,7 @@ git-revision-date-localized.enable_creation_date = true
 
 [project.extra.analytics]
 provider = "google"
-property = "GXXX"
+property = "G-TP5ZD0ZS49"
 
 [project.extra.analytics.feedback]
 title = "Was this page helpful?"
