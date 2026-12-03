@@ -43,17 +43,18 @@
 
 /* link settings, footnote, items and hover effects for links in the markdown */
 
-.md-typeset a {
+/* .md-typeset a {
   color: var(--md-typeset-a-color);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .md-typeset a:hover {
   color: var(--md-accent-fg-color);
-  border-color: var(--md-accent-fg-color);
-}
+  text-decoration-color: var(--md-accent-fg-color);
+} */
 
 [data-md-color-scheme="slate"] .md-typeset ul > li::marker {
   color: var(--md-accent-fg-color);

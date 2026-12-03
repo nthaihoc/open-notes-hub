@@ -15,11 +15,11 @@ tags:
 </img>
 
 ## Concepts
----
+
 Giả sử ta có một mẫu dữ liệu training $\{x_i, y_i\}$ là một cặp $\{\text{input}, \text{output}\}$. Hàm **loss function** (hàm mất mát) hay **cost function** (hàm chi phí) kí hiệu là $L[\phi]$ trả về một giá trị duy nhất. Giá trị này phản ánh sai số giữa giá trị dự đoán $\textbf{f}[x_i, \phi]$ và nhãn thật (ground-truth) tương ứng $y_{i}$. Training model (huấn luyện mô hình), chính là quá trình mà chúng ta đi tìm kiếm các parameters $\phi$ sao cho hàm mất mát đạt giá trị nhỏ nhất, tức là giá trị dự đoán phải sát với giá trị thực tế.
 
 ## 🚀 Maximum likelihood
----
+
 Xét mô hình $\textbf{f}[\textbf{x}, \phi]$ với tham số $\phi$ học được từ dữ liệu huấn luyện. Ta xem mô hình là thứ tính phân phối xác suất $\text{Pr}(y|x)$ với mỗi đầu vào $x$, chúng chấm điểm xác suất cho từng câu trả lời $y$. Hàm mất mát phạt mô hình khi xác suất dành cho nhãn đúng $y$ còn thấp và tối thiểu hóa loss tương đương kéo xác suất đó lên cao.
 
 Câu hỏi được đặt ra là **"Làm thế nào để output của mạng $\textbf{f}(\textbf{x}, \phi)$"  ta dựng được phân phối xác suất?"**. Việc cần làm đầu tiên là ta cần chọn họ phân phối $\text{Pr}(y|\theta)$ phù hợp với miền đầu ra $y$, việc này giống như việc bạn chọn hàm loss trong thư viện (mse, cross-entropy...). Sau đó dùng mạng neural để tính $\theta$ từ $x$. Ví dụ đầu ra là số thực $(y \in \mathbb{R})$, ta sẽ chọn phân phối được đinh nghĩa bởi mean $\mu$ và phương sai $\sigma$, nên $\theta = \{\mu, \sigma\}$. Mô hình sẽ dự đoán $\mu$, còn $\sigma$ coi là hằng số chưa biết. 
@@ -39,7 +39,7 @@ $$
 **Công thức 1** chính là **likelihood** của các tham số, hay được gọi là **maximum likelihood** (tiêu chuẩn hợp lý cực đại). Một điều nên nhớ rằng, muốn nhân được các xác suất mẫu với nhau, phải giả định chúng cùng dạng phân phối và độc lập có điều kiện **(independent and identically distributed - i.i.d)**.
 
 ## 🍕 Maximum log-likelihood
----
+
 Trong thực tế, việc tối đa hoá trực tiếp tích các xác suất theo công thức **5.1** là không tối ưu. Vì mỗi xác suất $\Pr(y_i|\mathbf{f}[x_i,\phi])$ đều nằm trong khoảng $[0,1]$, tích của chúng trên toàn bộ tập dữ liệu sẽ rất nhỏ. Điều này khiến việc biểu diễn đại lượng này bằng số học độ chính xác hữu hạn trở nên khó khăn hơn (dễ underflow về 0). Vì vậy, trong thực tế ta tối đa hoá logarit của likelihood thay vì chính likelihood. Hai bài toán tương đương chính xác vì log là hàm đơn điệu tăng, nên vị trí cực đại không đổi:
 
 $$
@@ -55,7 +55,7 @@ $$
 Vì $\log(a \cdot b) = \log(a) + \log(b)$, tích trong **công thức 5.2** được khai triển thành tổng trong công thức (5.3). Việc dùng log cũng làm cho việc tính đạo hàm trở nên đơn giản hơn, vì ta làm việc với một chuỗi các phép cộng thay vì phép nhân.
 
 ## 🎸 Negative log-likelihood
----
+
 Theo quy ước, để mô hình đạt hiệu suất tối ưu ta cần tối thiểu hoá hàm mất mát. Vì vậy, bài toán **maximum log-likelihood** có thể được chuyển thành bài toán **minimizing negative log-likelihood** bằng cách nhân với $-1$:
 
 $$
@@ -66,7 +66,7 @@ $$
 \end{equation}$$
 
 ## 🐱 Inference
----
+
 Các mô hình không đưa ra trực tiếp giá trị dự đoán $y$, thay vào đó, chúng thường trả về một phân phối xác suất trên các giá trị mà $y$ có thể nhận. Trong thực tế, người dùng thường mong muốn nhận ngay một giá trị dự đoán cố định thay vì cả phân phối xác suất. Điều này đồng nghĩa với việc chọn giá trị $y$ có xác suất lớn nhất:
 
 $$
@@ -74,7 +74,7 @@ $$
 $$
 
 ## 🎨 Binary Cross-Entropy
----
+
 Trong bài toán **binary classification** (phân loại nhị phân), đầu ra của một dữ liệu $x$ luôn thuộc một trong hai lớp $y \in \{0,1\}$. Trong xác suất thống kê, ta dùng phân phối **Bernoulli** để biểu diễn vì $y$ chỉ nhận giá trị trong miền $\{0,1\}$. Tham số $\lambda$ của phân phối Bernoulli biểu diễn xác suất để $y=1$.
 
 $$
@@ -133,7 +133,7 @@ $$
 Công thức (5.9) chính là hàm **binary cross-entropy loss**. Đầu ra $\operatorname{sig}[\mathbf{f}[x,\phi]]$ dự đoán tham số $\lambda$ của phân phối Bernoulli, tức xác suất $y=1$, do đó $1-\lambda$ là xác suất $y=0$. Khi thực hiện suy luận, nếu cần một điểm dự đoán, ta đặt $\hat{y}=1$ nếu $\lambda > 0.5$ và $\hat{y}=0$ nếu ngược lại.
 
 ## ⚡ Cross-Entropy
----
+
 Không giống với binary classification, mục tiêu của multi-class classification (phân loại đa lớp) với một mẫu dữ liệu $x$ là gán $x$ vào một trong $K>2$ lớp, tức $y \in \{1,2,\dots,K\}$. 
 
 Với bài toán phân loại đa lớp, ta lựa chọn **categorical distribution** để mô hình hoá nhãn thay vì sử dụng phân phối Bernoulli. Lúc này có $K$ tham số $\lambda_1,\lambda_2,\dots,\lambda_K$ tương ứng với xác suất của từng nhãn. Các tham số này không chỉ nằm trong khoảng $[0,1]$ mà tổng của chúng phải bằng $1$ để đảm bảo là một phân phối xác suất hợp lệ. Tuy nhiên, tương tự như binary classification, ta không thể đảm bảo mô hình sẽ trả về các giá trị tuân theo phân phối đã chọn. Vì vậy, ta cần một hàm ép các giá trị thô đầu ra của mô hình thành các phần tử trong khoảng $[0,1]$ và có tổng bằng $1$. Hàm này là **softmax**:
@@ -183,7 +183,6 @@ $$
 **Công thức 11** chính là **multi-class cross-entropy loss**. Trong quá trình inference để lấy giá trị dự đoán cuối cùng ta chọn lớp có xác suất lớn nhất với $\hat{y}=\mathop{\operatorname{argmax}}_{k}\Pr(y=k \mid x;\hat{\phi})$
 
 ## 🏖️ Focal Loss
----
 
 <div class="figure-environment">
     <div class="subfigure-container">
@@ -240,8 +239,6 @@ $$
 rong đó $t$ là chỉ số lớp đúng, $\alpha_t$ là trọng số cho lớp $t$ và $p_t=\operatorname{softmax}(x_t)$.
 
 ## 📚 Futher Reading
----
+
 - [Understanding Deep Learning book (Prince, Chapter 05)](https://udlbook.github.io/udlbook/).
 - [Focal Loss (Lin et al.)](https://arxiv.org/pdf/1708.02002) 
-
----

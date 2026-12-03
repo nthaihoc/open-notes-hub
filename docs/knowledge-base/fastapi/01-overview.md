@@ -5,7 +5,6 @@ title: Lesson 01. Overview and Project Setup
 <center markdown># Lesson 01. Overview and Project Setup</center>
 
 ## 🛠️ Technical Requirements
----
 
 Để triển khai dự án FastAPI, hệ thống cần đáp ứng các thành phần nền tảng sau:
 
@@ -17,8 +16,6 @@ title: Lesson 01. Overview and Project Setup
 - **Git**: Công cụ quản lý phiên bản mã nguồn.
 
 ## 💻 Environment Setup
----
-
 ### Cài đặt Python
 
 Tùy thuộc vào hệ điều hành, hãy thực hiện các bước dưới đây để cài đặt Python. Sau khi hoàn tất, luôn kiểm tra lại phiên bản để đảm bảo hệ thống đã nhận diện chính xác.
@@ -98,7 +95,6 @@ pip install "fastapi[all]"
 ```
 
 ## 📂 Project Structure
----
 
 FastAPI không bắt buộc một cấu trúc thư mục cụ thể nào, nhưng dưới đây là chuẩn thiết kế phân lớp được khuyến nghị cho các dự án có khả năng mở rộng (scalable):
 
@@ -119,8 +115,6 @@ fastapi-project/
 ```
 
 ## 🧠 Core Concepts
----
-
 ### Lập trình Bất đồng bộ (Asynchronous)
 
 Nếu sử dụng hàm `def` thông thường, ứng dụng sẽ xử lý tuần tự. Điều này trở nên kém tối ưu khi có nhiều requests cần xử lý cùng lúc (ví dụ: request 2 phải đợi request 1 hoàn tất). FastAPI hỗ trợ mạnh mẽ `async / await`, cho phép xử lý hàng ngàn request đồng thời mà không chặn luồng chính, mang lại hiệu năng vượt trội. Về bản chất:
@@ -155,8 +149,6 @@ Tùy chọn `--reload` giúp server tự động khởi động lại mỗi khi 
 FastAPI tự động sinh tài liệu API dựa trên chuẩn OpenAPI. Bạn có thể truy cập **Swagger UI** tại [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) – một giao diện trực quan cho phép kiểm thử trực tiếp các API.
 
 ## 🔀 Routing & Parameters
----
-
 ### APIRouter
 
 Khi ứng dụng phát triển lớn hơn, việc khai báo toàn bộ API trong `main.py` là không khả thi. `APIRouter` giúp phân chia và nhóm các endpoints thành các module riêng biệt.
@@ -227,8 +219,6 @@ async def get_products_by_category(
 Ở ví dụ này, `category_id` là thành phần bắt buộc của URL, trong khi các tham số sau dấu `?` giúp tinh chỉnh kết quả trả về một cách linh hoạt mà không cần tạo thêm các endpoints khác.
 
 ## 🛡️ Data Validation với Pydantic
----
-
 **Pydantic** là cốt lõi của FastAPI trong việc định nghĩa cấu trúc, kiểm tra tính hợp lệ (validation) và ép kiểu dữ liệu cho request/response. Bằng cách khai báo kiểu dữ liệu một lần, Pydantic sẽ đảm nhận toàn bộ quá trình kiểm lỗi.
 
 ```python linenums="1"
@@ -258,7 +248,6 @@ async def create_book(book: BookCreate):
 - **Endpoint**: Tham số `book` tự động được xác thực theo `BookCreate`. Nếu client gửi thiếu dữ liệu hoặc sai kiểu (vd: `year` là chuỗi thay vì số), FastAPI sẽ ngắt quy trình và trả về lỗi **422 Unprocessable Entity** kèm chi tiết lỗi.
 
 ## ⚠️ Error Handling
----
 
 FastAPI cung cấp ngoại lệ `HTTPException` để chủ động báo lỗi. Đồng thời, nó cho phép tùy biến (Custom Handlers) các lỗi mặc định để đảm bảo định dạng dữ liệu trả về luôn đồng nhất trên toàn hệ thống.
 
@@ -292,7 +281,6 @@ async def validation_exception_handler(request, exc):
 - **Tùy biến lỗi hệ thống (`exception_handler`)**: Khi người dùng gửi sai kiểu dữ liệu, Pydantic mặc định trả về lỗi 422 với cấu trúc khá phức tạp. Hàm `validation_exception_handler` sẽ "bắt" các lỗi này (`RequestValidationError`) và đóng gói lại thành định dạng JSON chuẩn hóa với mã lỗi **400 Bad Request**, tuân thủ theo thiết kế của dự án.
 
 ## 📚 Resources
----
 
 1. [Creation of virtual environments](https://docs.python.org/3/library/venv.html)
 2. [Git simple guide](https://rogerdudler.github.io/git-guide/)
@@ -302,8 +290,3 @@ async def validation_exception_handler(request, exc):
 6. [Pydantic](https://docs.pydantic.dev/latest/)
 7. [Response Model - Return Type](https://fastapi.tiangolo.com/tutorial/response-model/)
 8. [Handling Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/)
-
-
----
-
----

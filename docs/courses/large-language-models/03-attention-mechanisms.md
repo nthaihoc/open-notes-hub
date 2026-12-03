@@ -68,4 +68,3 @@ Trong self-attention, mục tiêu là tính toán các vector ngữ cảnh $z^{(
 Để minh họa, hãy xét vector embedding của phần tử thứ hai $x^{(2)}$ (tương ứng với token “quick”) và vector ngữ cảnh tương ứng $z^{(2)}$. Vector ngữ cảnh này là một embedding chứa thông tin về $x^{(2)}$ đồng thời gói gọn cả thông tin từ các phần tử khác, từ $x^{(1)}$ đến $x^{(T)}$.
 
 Vector ngữ cảnh giữ vai trò quan trọng trong self-attention. Nhiệm vụ của chúng là tạo ra những biểu diễn làm giàu cho từng phần tử trong chuỗi bằng cách kết hợp thông tin từ tất cả các phần tử còn lại. Đây là yếu tố then chốt trong các mô hình ngôn ngữ lớn, vốn cần nắm bắt được mối quan hệ và mức độ liên quan giữa các từ trong một câu.
-

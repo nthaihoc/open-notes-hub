@@ -75,7 +75,7 @@ img_credit_prefix: "Image courtesy of"
 
 ## Contributing
 
-Contributions from the community are warmly welcomed! Whether you are fixing a typo, clarifying a mathematical derivation, adding code examples, or expanding an existing topic, every improvement helps make this resource better. Please check out [**How to Contribute**](https://github.com/nthaihoc/open-notes-hub/blob/main/README.md#contributing) in the repository.
+Contributions from the community are warmly welcomed! Whether you are fixing a typo, clarifying a mathematical derivation, adding code examples, or expanding an existing topic, every improvement helps make this resource better. Please check out [How to Contribute](https://github.com/nthaihoc/open-notes-hub/blob/main/README.md#contributing) in the repository.
 
 <div class="grid cards" markdown>
 
@@ -83,8 +83,8 @@ Contributions from the community are warmly welcomed! Whether you are fixing a t
 
     ---
 
-    - :fontawesome-brands-github: Follow open-source projects on [GitHub](https://github.com/nthaihoc/open-notes-hub).
-    - :material-web: Follow my personal work on my [Portfolio](https://nthaihoc.github.io/open-notes-hub/about-me/).
-    - :material-email-outline: Drop me an [Email](mailto:nthoc.ictu@gmail.com).
+    - :fontawesome-brands-github: Follow open-source projects on [@GitHub](https://github.com/nthaihoc/open-notes-hub).
+    - :material-web: Follow my personal work on my [@Portfolio](https://nthaihoc.github.io/open-notes-hub/about-me/).
+    - :material-email-outline: Drop me an [@Email](mailto:nthoc.ictu@gmail.com).
 
 </div>

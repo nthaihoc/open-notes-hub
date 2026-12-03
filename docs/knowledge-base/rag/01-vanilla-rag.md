@@ -10,7 +10,7 @@ tags:
 <center markdown># Lecture 01. Vallina RAG</center>
 
 ## 1. Brief
----
+
 RAG (Retrieval Augmented Generation) là kỹ thuật nền tảng của các ứng dụng AI tạo sinh. Nhiệm vụ chính là đưa các dữ liệu tuỳ chỉnh (dữ liệu nội bộ, dữ liệu riêng tư hoặc dữ liệu mới cập nhật) vào mô hình ngôn ngữ lớn để chúng có thể tóm tắt, xử lý hoặc trích xuất thông tin. Vì việc huấn luyện lại (fine-tuning) một mô hình AI tốn rất nhiều thời gian và chi phí. RAG mang đến giải pháp tối ưu giúp AI có thể truy cập và sử dụng dữ liệu mới mà không phải học lại từ đầu.
     
 RAG nâng cao độ chính xác và tính tin cậy của các mô hình AI tạo sinh bằng thông tin được lấy từ các nguồn bên ngoài. Đây là một kỹ thuật bổ trợ cho kiến thức nội tại của các mô hình LLMs. RAG là viết tắt của:
@@ -26,7 +26,7 @@ Bất kỳ LLM nào cũng bị giới hạn trong việc chỉ hiểu những d�
 RAG ra đời để khắc phục các hạn chế lớn này của LLM. Kỹ thuật này cung cấp quyền truy cập vào các dữ liệu bên ngoài hoặc dữ liệu mới nhất và ngăn chặn hiện tượng ảo giác (hallucinate), từ đó giúp nâng cao độ chính xác và độ tin cậy của các mô hình AI tạo sinh.
 
 ## 2. RAG Architecture
----
+
 Một hệ thống RAG cơ bản gồm 3 module chính hoạt động độc lập với nhau:
 
 - **Ingestion pipeline.** Một đường ống xử lý theo batch hoặc stream được sử dụng để nạp dữ liệu vào cơ sở dữ liệu vector (vector DB).
@@ -49,7 +49,7 @@ Một hệ thống RAG cơ bản gồm 3 module chính hoạt động độc l�
 </center>
 
 ### 2.1 Ingestion pipeline
----
+
 Đây là gian đoạn đầu tiên và rất quan trọng của RAG, giai đoạn này tạo ra các đường ống để trích xuất các tài liệu thô  từ nhiều nguồn dữ liệu khác nhau (web, api, database...). Sau đó, chúng làm sạch, phân mảnh (chia thành các phần nhỏ hơn) và nhúng (embedding) các tài liệu này. Cuối cùng, đưa những tài liệu đã đơcj phân mảnh này vào một cơ sở dữ liệu vector. Giai đoạn này được cấu thành từ nhiều module nhỏ:
 
 - **Data extraction.** Thu thập tất cả các dữ liệu cần thiết từ nhiều nguồn khác nhau. Module này phụ thuộc rất nhiều vào dữ liệu. 
@@ -63,7 +63,7 @@ Một hệ thống RAG cơ bản gồm 3 module chính hoạt động độc l�
 - **Loading.** Nhận các phân mảnh đã được nhúng cùng với một siêu dữ liệu (metadata). Siêu dữ liệu này chứa các thông tin quan trọng như: bản text gốc của nội dung được nhúng, URL dẫn đến nguồn của phân mảnh đó v.v. Các vector nhúng được sử dụng như một chỉ mục để tìm kiém các phân mảnh tương tự, trong khi siêu dữ liệu được dùng để truy xuất thông tin gốc dạng văn bản nhằm bổ sung vào prompt cho LLM.
 
 ### 2.2 Retrieval pipeline
----
+
 Chức năng chính của bước truy xuất này là ánh xạ đầu vào của người dùng (văn bản, hình ảnh, âm thanh,v.v.) vào cùng một không gian vector với các embedding được sử dụng làm chỉ mục trong vector DB.  Điều này cho phép chúng tìm được $k$ mục có độ tương đồng cao nhất (top $k$) bằng cách so sánh các embedding từ kho lưu trữ vector với đầu vào của người dùng. Các mục này sau đó đóng vai trò là nội dung để bổ sung vào prompt, truyền cho LLM nhằm tạo ra câu trả lời.
 
 Thước đo được sử dụng để so sánh hai vector có thể là Euclidean hoặc Manhattan. Nhưng phổ biến nhất là thuớc đo Cosine, với giá trị bằng -1 thì vector A và B ngược chiều nhau, bằng 0 nếu chúng vuông góc, bằng 1 nếu cùng chiều.
@@ -75,7 +75,7 @@ $$
 Một lưu ý quan trọng là, đầu vào của người dùng và các embedding trong DB phải nằm trong cùng một không gian vector. Chúng ta cần làm sạch, phân mảnh và nhúng đầu vào của người dùng bằng các hàm, mô hình và siêu tham số giống hết với các dữ liệu thô được xử lý và lưu trữ trong DB trước đó.
 
 ### 2.3 Generation pipeline
----
+
 Bước cuối cùng của hệ thống RAG là tiếp nhận đầu vào của người dùng, lấy dữ liệu đã truy xuất được, chuyển tất cả chúng đến một LLM và tạo ra một câu trả lời có giá trị. Prompt (lời nhắc) cuối cùng là kết quả của một cấu trúc bao gồm **system_template** (mẫu hệ thống) và **prompt_template** (mẫu lời nhắc) được lấp đầy bằng câu hỏi của người dùng kèm theo ngữ cảnh được trưy xuất. Có rất nhiều mẫu prompt khác nhau, tuỳ thuộc vào từng ứng dụng. Thông thường, thì mẫu prompt dưới đây thường được sử dụng.
 
 ```python linenums="1" hl_lines="1-3 5-11"
@@ -107,7 +107,7 @@ answer = llm(prompt)
 Khi các mẫu prompt này phát triển và thay đổi theo thời gian, mỗi sự thay đổi đều nên được theo dõi và quản lý phiên bản bằng cách áp dụng các công cụ như Git, hoặc lưu trữ các mẫu prompt trong database hay là sử dụng công cụ quản lý prompt chuyên nghiệp như **`LangFuse`**.
 
 ### 2.4 Recap Embeddings
----
+
 Máy tính chỉ hiểu những con số. Do đó, **Embeddings** đóng vai trò là "người phiên dịch", chuyển đổi các dữ liệu phi cấu trúc (văn bản, hình ảnh, âm thanh) thành các vector. Về mặt lý thuyết, Embeddings là các biểu diễn số học dạng đặc (dense) của đối tượng, được mã hoá thành các vector trong một không gian liên tục.
 
 Mô hình AI chỉ làm việc với số, do đó việc chuyển đổi này giúp mô hình dễ dàng hiểu và xử lý thông tin. So với các kỹ thuật mã hóa truyền thống, Embeddings giải quyết được nhiều hạn chế cốt lõi:
@@ -141,7 +141,6 @@ Embeddings được tạo ra bởi các mô hình học sâu (Deep Learning). C�
 Để tra cứu và chọn các mô hình nhúng văn bản tốt nhất cho dự án, bạn có thể tham khảo bảng xếp hạng **MTEB** (Massive Text Embedding Benchmark) trên Hugging Face.
 
 ### 2.5 Vector DB
----
 
 ^^More on vector DBs:^^ **Vector DBs** được thiết kế chuyên biệt để lưu trữ, lập chỉ mục và truy xuất các vector embeddings một cách hiệu quả. Khác với các cơ sở dữ liệu truyển thống (chỉ lưu trữ dạng vô hướng/scalar) và gặp khó khăn với độ phức tạp của dữ liệu vector. Do đó, Vector DB trơ nên mang tính sống còn đối với các tác vụ như tìm kiếm ngữ nghĩa theo thời gian thực.
 
@@ -180,7 +179,7 @@ Vector DB có thể lọc kết quả dựa trên các thông tin phụ. Việc 
 
 ## 3. Advanced RAG
 ### 3.1 Nhược điểm của vanilla RAG
----
+
 Khung RAG được trình bày trong [vanilla-rag](#2-rag-architecture) không giải quyết được các vấn đề nền tảng có ảnh hưởng đến chất lượng truy xuất và sinh câu trả lời ở một số khía cạnh như:
 
 - Các tài liệu được truy xuất có liên quan đến câu hỏi của người dùng không?
@@ -204,7 +203,7 @@ Do đó, hệ thống RAG nâng cao có thể được tối ưu hoá ở ba gia
 - **Post-retrieval.** Lọc bỏ nhiễu khỏi các tài liệu được truy xuất, nén prompt truóc khi đưa vào LLM sinh câu trả lời.
 
 ### 3.2 Pre-retrieval
----
+
 Các bước tiền truy xuất được thực hiện theo hai hướng:
 
 - **Data indexing.** Luồng nạp dữ liệu RAG, chủ yếu được triển khai trong các module làm sạch hoặc phân mảnh để tiền xử lý dữ liệu giúp việc lập chỉ mục tốt hơn.
@@ -234,7 +233,6 @@ Các bước tiền truy xuất được thực hiện theo hai hướng:
 - **Self-query.** Ánh xạ các truy vấn phi cấu trúc thành có cấu trúc. LLM xác định các thực thể, sự kiện và mối quan hệ quan trọng. Những yếu tố này dùng làm tham số lọc để thu hẹp không gian tìm kiếm vector. 
 
 ### 3.3 Retrieval
----
 
 Tương tự như [pre-retrieval](#32-pre-retrieval) thì truy xuất cũng được tối ưu hoá theo hai hướng cơ bản:
 
@@ -251,7 +249,7 @@ Tuy nhiên việc fine-tune một mô hình tiêu tốn rất nhiều tài nguy�
 - **Filtered vector search.** Phương pháp tìm kiếm này tận dụng chỉ mục siêu dữ liệu để lọc các từ khoá cụ thể bên trong siêu dữ liệu. Khác với tìm kiếm lai chúng chạy song song hai thuật toán ngữ nghĩa rồi gộp lại, phương pháp này chỉ thực hiện truy xuất vector một lần duy nhất, nhưng thêm các điều kiện lọc (có thể trước và sau quá trình truy xuất vector) nhằm gạt bỏ các kết quả không thoả mãn điều kiện, giúp LLM tập trung vào đúng phần dữ liệu mong muốn.
 
 ### 3.4 Post-retrieval
----
+
 Cách tối ưu hoá hậu truy xuất được thực hiện duy nhất trên dữ liệu đã được truy xuất nhằm đảm bảo hiệu suất của LLM không bị suy giảm bởi các vấn đề như cửa sổ ngữ cảnh bị giới hạn hoặc dữ liệu nhiễu. Tương tự như hai giai đoạn [pre-retrieval](#32-pre-retrieval) và [retrieval](#33-retrieval), post-retrieval cũng có hai phương pháp phổ biến:
 
 - **Prompt compression.** Loại bỏ các chi tiết không cần thiết trong khi vẫn giữ lại tinh hoa của dữ liệu.
@@ -260,14 +258,9 @@ Cách tối ưu hoá hậu truy xuất được thực hiện duy nhất trên d
 
 Tất cả các kỹ thuật được đề cập ở phía trên đểu không phải là danh sách đầy đủ tất cả các giải pháp tiềm năng. Đây chỉ là những ví dụ để có cái nhìn trực giác về những gì mà chúng ta có thể hoặc nên tối ưu trong toàn bộ pipeline RAG. Các kỹ thuật này thay đổi rất nhiều tuỳ thuộc vào từng loại dữ liệu. Các kỹ thuật phía trê sẽ không hoạt động nếu như làm việc với dữ liệu đa phương thức vì chúng chỉ được thiết kế cho văn bản.
 
----
-
----
-
 <!-- <div class="figure-environment">
     <div class="subfigure-container"> <figure class="subfigure">
             <img src="/knowledge-base/ai-in-action/rag_pipeline.png" alt="" style="width: 70%; height: auto;">
         </figure>
     </div>
 </div> -->
----
