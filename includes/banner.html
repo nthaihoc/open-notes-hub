@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .md-content__inner { position: relative; }
+  .md-content__inner > .md-content__button { position: absolute; top: 1.1rem; right: 0; margin: 0; }
+  .md-content__inner > .md-content__button + .md-content__button { right: 1.8rem; }
+  .page-banner:has(.page-banner__title) ~ h1:first-of-type { display: none; }
+</style>
+{% if page and page.meta and (page.meta.title or page.meta.quote or page.meta.url_img) %}
+<div class="page-banner">
+    {% if page.meta.title %}
+    {% set accent_color = (page.meta.color or '') | string | trim %}
+    <h1 class="page-banner__title">
+        {%- if accent_color -%}
+            {%- for word in (page.meta.title | string | split) -%}
+                {%- if word[:1] == '(' and word[-1:] == ')' -%}
+                    <span style="color: {{ accent_color }};">{{ word }}</span>
+                {%- else -%}
+                    <span style="color: {{ accent_color }};">{{ word[0] }}</span>{{ word[1:] }}
+                {%- endif -%}
+                {%- if not loop.last %} {% endif -%}
+            {%- endfor -%}
+        {%- else -%}
+            {{ page.meta.title }}
+        {%- endif -%}
+    </h1>
+    {% endif %}
+
+    {% if page.meta.quote %}
+    <div class="page-banner__quote">{% if page.meta.quote is string %}{{ page.meta.quote }}{% else %}{{ page.meta.quote | join('<br>') | safe }}{% endif %}</div>
+    {% endif %}
+
+    {% if page.meta.url_img %}
+    {% set banner_src = page.meta.url_img if '://' in page.meta.url_img else base_url ~ '/' ~ (page.meta.url_img | trim('/')) %}
+    <img class="banner" src="{{ banner_src }}"{% if page.meta.width_img %} width="{{ page.meta.width_img }}"{% endif %}{% if page.meta.height_img %} height="{{ page.meta.height_img }}"{% endif %} alt="{{ page.meta.title | default('Banner image') }}">
+    {% endif %}
+</div>
+{% endif %}
+{{ super() }}
+{% endblock %}

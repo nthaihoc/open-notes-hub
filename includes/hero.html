@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+  .md-content__inner { position: relative; padding-top: 0.35rem; }
+  .md-content__inner > .md-content__button { position: absolute; top: 0.2rem; right: 0; margin: 0; }
+  .md-content__inner > .md-content__button + .md-content__button { right: 1.8rem; }
+</style>
+{% if page and page.meta and page.meta.url_img %}
+{% set hero_src = page.meta.url_img if '://' in page.meta.url_img else base_url ~ '/' ~ (page.meta.url_img | trim('/')) %}
+<img class="hero" src="{{ hero_src }}"{% if page.meta.width_img %} width="{{ page.meta.width_img }}"{% endif %}{% if page.meta.height_img %} height="{{ page.meta.height_img }}"{% endif %} alt="{{ page.meta.title | default('OpenNotesHub Hero') }}"{% if page.meta.img_credit %} style="margin-bottom: 0;"{% endif %}>
+{% if page.meta.img_credit %}
+<p style="text-align: center; font-size: 0.75em; color: var(--md-default-fg-color--light, #888); margin-top: 8px; margin-bottom: 20px;">
+  {{ page.meta.img_credit_prefix | default('Image:') }} <a href="{{ page.meta.img_credit_url | default('#') }}" target="_blank" rel="noopener">{{ page.meta.img_credit }}</a>
+</p>
+{% endif %}
+{% endif %}
+{{ super() }}
+{% endblock %}

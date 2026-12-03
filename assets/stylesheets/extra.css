@@ -1,0 +1,230 @@
+/* global and layout grids settings */
+
+.md-main__inner:has(.md-sidebar--primary[hidden]):has(.md-sidebar--secondary[hidden]) .md-content {
+  width: 100%;
+  max-width: 736px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* heading setting and paragraph formatting */
+
+.md-typeset {
+  font-size: 0.8rem; 
+}
+
+.md-typeset p {
+  text-align: left;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.75rem;
+}
+
+.md-typeset .footnote {
+  font-size: 0.7rem;
+}
+
+/* .md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--md-default-fg-color);
+  font-weight: 700;
+} */
+
+.md-typeset .md-content__button {
+  margin-bottom: 0.5rem;
+}
+
+.md-typeset h1 {
+  clear: both;
+}
+
+/* link settings, footnote, items and hover effects for links in the markdown */
+
+/* .md-typeset a {
+  color: var(--md-typeset-a-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.md-typeset a:hover {
+  color: var(--md-accent-fg-color);
+  text-decoration-color: var(--md-accent-fg-color);
+} */
+
+[data-md-color-scheme="slate"] .md-typeset ul > li::marker {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset hr {
+  border: 0;
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--md-accent-fg-color),
+    transparent
+  );
+  margin: 0;
+}
+
+/* table settings for markdown tables without any class attribute, including width, padding, colors, and hover effects */
+
+.md-typeset table:not([class]) {
+  width: 100%;
+  display: table;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.95em;
+  border: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset table:not([class]) th {
+  padding: 15px;
+  background-color: var(--md-default-bg-color);
+  color: var(--md-typeset-a-color);
+  font-weight: 700;
+  border-bottom: 2px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset table:not([class]) td {
+  padding: 12px 15px;
+  color: var(--md-default-fg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  transition: background-color 0.2s ease-in-out;
+}
+
+.md-typeset table:not([class]) tr:nth-child(even) td {
+  background-color: var(--md-code-bg-color);
+}
+
+.md-typeset table:not([class]) tr:hover td {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+/* figure styles */
+
+.figure-environment {
+  margin: 1rem auto;
+  max-width: 100%;
+}
+
+.subfigure-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.subfigure {
+  flex: 1 1 45%;
+  margin: 0;
+  text-align: center;
+}
+
+.subfigure img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+}
+
+.sub-caption {
+  margin-top: 10px;
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--md-default-fg-color--light);
+}
+
+.main-caption {
+  text-align: center;
+  font-style: italic;
+  margin-top: -15px;
+  padding-top: 0;
+  color: var(--md-default-fg-color);
+}
+
+/* hero, banner settings for the homepage and other pages with hero or banner sections, including layout, typography, and spacing */
+
+/* Hero & Banner images */
+.hero,
+.banner {
+  display: block;
+  clear: both;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.hero {
+  border-radius: 15px;
+  margin: 1rem auto 1.5rem;
+}
+
+.banner {
+  border-radius: 12px;
+  margin: 1rem auto 1.25rem;
+}
+
+/* Hero Typography & Actions */
+.md-typeset .hero-title {
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+  background: linear-gradient(90deg, #0284c7, #0d9488);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .hero-title {
+  background: linear-gradient(90deg, #38bdf8, #00dfd8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.md-typeset .hero-title a {
+  text-decoration: none;
+  border-bottom: none;
+}
+
+/* Sub-page Banner */
+.page-banner {
+  clear: both;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.md-typeset .page-banner__title {
+  font-size: clamp(1.8rem, 3vw, 2.0rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.md-typeset .hero-slogan,
+.page-banner__quote {
+  line-height: 1.6;
+  color: var(--md-default-fg-color--light);
+  max-width: 650px;
+}
+
+.md-typeset .hero-slogan {
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.page-banner__quote {
+  font-size: clamp(0.8rem, 1.2vw, 0.85rem);
+  font-style: italic;
+  margin: 0;
+  text-align: left;
+}

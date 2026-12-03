@@ -1,0 +1,2241 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kho tài liệu mở — Nơi hệ thống hóa và chia sẻ hành trình nghiên cứu AI của Nguyễn Thái Học: Course Notes, Research Logs, Knowledge Base.">
+      
+      
+      
+        <link rel="canonical" href="https://nthaihoc.github.io/open-notes-hub/knowledge-base/rag/01-vanilla-rag/">
+      
+      
+      
+      
+        <link rel="prev" href="../../fastapi/01-overview/">
+      
+      
+        <link rel="next" href="../../../tags/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.svg">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Lecture 01. Vallina RAG - OpenNotesHub</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+  
+  
+    
+      
+      
+      
+      
+    
+  
+  
+  <style>:root{.md-tag{--md-tag-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m5.41%2021%20.71-4h-4l.35-2h4l1.06-6h-4l.35-2h4l.71-4h2l-.71%204h6l.71-4h2l-.71%204h4l-.35%202h-4l-1.06%206h4l-.35%202h-4l-.71%204h-2l.71-4h-6l-.71%204zM9.53%209l-1.06%206h6l1.06-6z%22/%3E%3C/svg%3E');}}</style>
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CGeist+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Geist Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-TP5ZD0ZS49"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-TP5ZD0ZS49",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-TP5ZD0ZS49",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="OpenNotesHub" class="md-header__button md-logo" aria-label="OpenNotesHub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4M5 21h14"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenNotesHub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lecture 01. Vallina RAG
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/nthaihoc/open-notes-hub" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nthaihoc/open-notes-hub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../courses/" class="md-tabs__link">
+          
+  
+  Course Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  Knowledge Base
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about-me/" class="md-tabs__link">
+        
+  
+  About Me
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="OpenNotesHub" class="md-nav__button md-logo" aria-label="OpenNotesHub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4M5 21h14"/></svg>
+
+    </a>
+    OpenNotesHub
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nthaihoc/open-notes-hub" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nthaihoc/open-notes-hub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../courses/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Course Notes
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Course Notes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../courses/applied-machine-learning/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.33 12.91c.09 1.55-.62 3.04-1.89 3.95l.77 1.49c.23.45.26.98.06 1.45-.19.47-.58.84-1.06 1l-.79.25a1.687 1.687 0 0 1-1.86-.55L14.44 18c-.89-.15-1.73-.53-2.44-1.1-.5.15-1 .23-1.5.23-.88 0-1.76-.27-2.5-.79-.53.16-1.07.23-1.62.22-.79.01-1.57-.15-2.3-.45a4.1 4.1 0 0 1-2.43-3.61c-.08-.72.04-1.45.35-2.11-.29-.75-.32-1.57-.07-2.33C2.3 7.11 3 6.32 3.87 5.82c.58-1.69 2.21-2.82 4-2.7 1.6-1.5 4.05-1.66 5.83-.37.42-.11.86-.17 1.3-.17 1.36-.03 2.65.57 3.5 1.64 2.04.53 3.5 2.35 3.58 4.47.05 1.11-.25 2.2-.86 3.13.07.36.11.72.11 1.09m-5-1.41c.57.07 1.02.5 1.02 1.07a1 1 0 0 1-1 1h-.63c-.32.9-.88 1.69-1.62 2.29.25.09.51.14.77.21 5.13-.07 4.53-3.2 4.53-3.25a2.59 2.59 0 0 0-2.69-2.49 1 1 0 0 1-1-1 1 1 0 0 1 1-1c1.23.03 2.41.49 3.33 1.3.05-.29.08-.59.08-.89-.06-1.24-.62-2.32-2.87-2.53-1.25-2.96-4.4-1.32-4.4-.4-.03.23.21.72.25.75a1 1 0 0 1 1 1c0 .55-.45 1-1 1-.53-.02-1.03-.22-1.43-.56-.48.31-1.03.5-1.6.56-.57.05-1.04-.35-1.07-.9a.97.97 0 0 1 .88-1.1c.16-.02.94-.14.94-.77 0-.66.25-1.29.68-1.79-.92-.25-1.91.08-2.91 1.29C6.75 5 6 5.25 5.45 7.2 4.5 7.67 4 8 3.78 9c1.08-.22 2.19-.13 3.22.25.5.19.78.75.59 1.29-.19.52-.77.78-1.29.59-.73-.32-1.55-.34-2.3-.06-.32.27-.32.83-.32 1.27 0 .74.37 1.43 1 1.83.53.27 1.12.41 1.71.4q-.225-.39-.39-.81a1.038 1.038 0 0 1 1.96-.68c.4 1.14 1.42 1.92 2.62 2.05 1.37-.07 2.59-.88 3.19-2.13.23-1.38 1.34-1.5 2.56-1.5m2 7.47-.62-1.3-.71.16 1 1.25zm-4.65-8.61a1 1 0 0 0-.91-1.03c-.71-.04-1.4.2-1.93.67-.57.58-.87 1.38-.84 2.19a1 1 0 0 0 1 1c.57 0 1-.45 1-1 0-.27.07-.54.23-.76.12-.1.27-.15.43-.15.55.03 1.02-.38 1.02-.92"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Applied Machine Learning
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Applied Machine Learning
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../courses/applied-machine-learning/09-support-vector-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Support Vector Machines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../courses/applied-machine-learning/10-decision-trees.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  None
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../courses/computer-vision-foundations/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m8.5 13.5 2.5 3 3.5-4.5 4.5 6H5m16 1V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Computer Vision Foundations
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Computer Vision Foundations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../courses/computer-vision-foundations/01-dl-loss-function/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Loss Function in Deep Learning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../courses/computer-vision-foundations/02-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Optimization
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../courses/large-language-models/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Large Language Models
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Large Language Models
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../courses/large-language-models/03-attention-mechanisms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lesson 03. Attention Mechanisms Knowledge Base
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knowledge Base
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Knowledge Base
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FastAPI Tutorials
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FastAPI Tutorials
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../fastapi/01-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lesson 01. Overview and Project Setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RAG Framework
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  RAG Framework
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 7v2h2v8h2V7z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Lecture 01. Vallina RAG
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 7v2h2v8h2V7z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Lecture 01. Vallina RAG
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Brief
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rag-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. RAG Architecture
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. RAG Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-ingestion-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1 Ingestion pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-retrieval-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2 Retrieval pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-generation-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.3 Generation pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-recap-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.4 Recap Embeddings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-vector-db" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.5 Vector DB
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-advanced-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Advanced RAG
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Advanced RAG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-nhuoc-iem-cua-vanilla-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.1 Nhược điểm của vanilla RAG
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-pre-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.2 Pre-retrieval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3 Retrieval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-post-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.4 Post-retrieval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about-me/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About Me
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Brief
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-rag-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. RAG Architecture
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. RAG Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-ingestion-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.1 Ingestion pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-retrieval-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.2 Retrieval pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-generation-pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.3 Generation pipeline
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-recap-embeddings" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.4 Recap Embeddings
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-vector-db" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2.5 Vector DB
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-advanced-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Advanced RAG
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Advanced RAG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-nhuoc-iem-cua-vanilla-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.1 Nhược điểm của vanilla RAG
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-pre-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.2 Pre-retrieval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.3 Retrieval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-post-retrieval" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3.4 Post-retrieval
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+    <a href="https://github.com/nthaihoc/open-notes-hub/edit/main/docs/knowledge-base/rag/01-vanilla-rag.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/nthaihoc/open-notes-hub/raw/main/docs/knowledge-base/rag/01-vanilla-rag.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.11.89 2 2 2h12c1.11 0 2-.89 2-2V8zm4 18H6V4h7v5h5zm-8.46-4.35 2.09 2.09L10.35 19 7 15.65l3.35-3.35 1.28 1.26zm7.46 0L13.65 19l-1.27-1.26 2.09-2.09-2.09-2.09 1.27-1.26z"/></svg>
+      </span>
+      <span class="md-visually-hidden">View source of this page</span>
+    </a>
+  
+
+
+<center>
+<h1 id="lecture-01-vallina-rag">Lecture 01. Vallina RAG<a class="headerlink" href="#lecture-01-vallina-rag" title="Permanent link">&para;</a></h1>
+</center>
+<h2 id="1-brief">1. Brief<a class="headerlink" href="#1-brief" title="Permanent link">&para;</a></h2>
+<p>RAG (Retrieval Augmented Generation) là kỹ thuật nền tảng của các ứng dụng AI tạo sinh. Nhiệm vụ chính là đưa các dữ liệu tuỳ chỉnh (dữ liệu nội bộ, dữ liệu riêng tư hoặc dữ liệu mới cập nhật) vào mô hình ngôn ngữ lớn để chúng có thể tóm tắt, xử lý hoặc trích xuất thông tin. Vì việc huấn luyện lại (fine-tuning) một mô hình AI tốn rất nhiều thời gian và chi phí. RAG mang đến giải pháp tối ưu giúp AI có thể truy cập và sử dụng dữ liệu mới mà không phải học lại từ đầu.</p>
+<p>RAG nâng cao độ chính xác và tính tin cậy của các mô hình AI tạo sinh bằng thông tin được lấy từ các nguồn bên ngoài. Đây là một kỹ thuật bổ trợ cho kiến thức nội tại của các mô hình LLMs. RAG là viết tắt của:</p>
+<ul>
+<li>
+<p><strong>Retrieval (Truy xuất):</strong> Tìm kiếm các dữ liệu có liên quan.</p>
+</li>
+<li>
+<p><strong>Augumented (Tăng cường):</strong> Thêm dữ liệu đó làm ngữ cảnh vào câu lệnh (prompt) của người dùng.</p>
+</li>
+<li>
+<p><strong>Generation (Tạo sinh):</strong> Sử dụng câu lệnh đã được tăng cường đó cùng với LLM để tạo câu trả lời.</p>
+</li>
+</ul>
+<p>Bất kỳ LLM nào cũng bị giới hạn trong việc chỉ hiểu những dữ liệu mà nó đã được huấn luyện, đôi khi được gọi là kiến thức tham số hóa (parameterized knowledge). Do đó, ngay cả khi LLM có thể trả lời hoàn hảo những gì đã xảy ra trong quá khứ, nó sẽ không có quyền truy cập vào các dữ liệu mới nhất hoặc bất kỳ nguồn thông tin bên ngoài nào khác mà nó chưa từng được học.</p>
+<p>RAG ra đời để khắc phục các hạn chế lớn này của LLM. Kỹ thuật này cung cấp quyền truy cập vào các dữ liệu bên ngoài hoặc dữ liệu mới nhất và ngăn chặn hiện tượng ảo giác (hallucinate), từ đó giúp nâng cao độ chính xác và độ tin cậy của các mô hình AI tạo sinh.</p>
+<h2 id="2-rag-architecture">2. RAG Architecture<a class="headerlink" href="#2-rag-architecture" title="Permanent link">&para;</a></h2>
+<p>Một hệ thống RAG cơ bản gồm 3 module chính hoạt động độc lập với nhau:</p>
+<ul>
+<li>
+<p><strong>Ingestion pipeline.</strong> Một đường ống xử lý theo batch hoặc stream được sử dụng để nạp dữ liệu vào cơ sở dữ liệu vector (vector DB).</p>
+</li>
+<li>
+<p><strong>Retrieval pipeline.</strong> Một module truy vấn vector DB và trích xuất các mục liêun quan đến đầu vào của người dùng.</p>
+</li>
+<li>
+<p><strong>Generation pipeline.</strong> Lớp sử dụng dữ liệu được truy xuất để bổ sung vào prompt, và dùng một mô hình LLM tạo ra các câu trả lời.</p>
+</li>
+</ul>
+<div class="figure-environment">
+    <div class="subfigure-container"> <figure class="subfigure">
+            <img src="../../../../assets/images/kb_rag_framework.png" alt="" style="width: 90%; height: auto;">
+        </figure>
+    </div>
+</div>
+
+<figure>
+<p></center> </p>
+<figcaption>
+<p><strong>Hình 1:</strong> Vanilla RAG architecture.</p>
+</figcaption>
+</figure>
+</center>
+<h3 id="21-ingestion-pipeline">2.1 Ingestion pipeline<a class="headerlink" href="#21-ingestion-pipeline" title="Permanent link">&para;</a></h3>
+<p>Đây là gian đoạn đầu tiên và rất quan trọng của RAG, giai đoạn này tạo ra các đường ống để trích xuất các tài liệu thô  từ nhiều nguồn dữ liệu khác nhau (web, api, database...). Sau đó, chúng làm sạch, phân mảnh (chia thành các phần nhỏ hơn) và nhúng (embedding) các tài liệu này. Cuối cùng, đưa những tài liệu đã đơcj phân mảnh này vào một cơ sở dữ liệu vector. Giai đoạn này được cấu thành từ nhiều module nhỏ:</p>
+<ul>
+<li>
+<p><strong>Data extraction.</strong> Thu thập tất cả các dữ liệu cần thiết từ nhiều nguồn khác nhau. Module này phụ thuộc rất nhiều vào dữ liệu. </p>
+</li>
+<li>
+<p><strong>Cleaning layer.</strong> Chuẩn hóa và loại bỏ các ký tự không mong muốn khỏi dữ liệu vừa được trích xuất. Ví dụ loại bỏ các ký tự không thuộc bảng mã ASCII, hoặc ký tự định dạng in đậm, in nghiêng. Các chiến lược làm sạch sẽ thay đổi tuỳ thuộc vào nguồn dữ liệu và mô hình nhúng mà chúng ta sử dụng.</p>
+</li>
+<li>
+<p><strong>Chunking.</strong> Chia tài liệu đã được làm sạch thành các phần nhỏ hơn. Bước này là bắt buộc để đảm bảo nội dung không vượt qua kích thước đầu vào tối đa của mô hình trong quá trình nhúng (embedding). Ngoài ra, việc phân mảnh là cần thiết để cô lập các vùng thông tin cụ thể có liên quan về mặt ngữ nghĩa. Ví dụ, khi phân mảnh một chương sách, cách tối ưu nhất là nhóm các doạn văn có nội dung tương tự vào cùng một phần. Bằng cách này, tại thời điểm truy xuất, chúng ta sẽ chỉ thêm những dữ liệu cần thiết vào prompt.</p>
+</li>
+<li>
+<p><strong>Embedding component.</strong> Sử dụng một mô hình nhứng để ánh xạ nội dung phân mảnh dữ liệu thành một vector dạng đặc chứa các giá trị ngữ nghĩa.</p>
+</li>
+<li>
+<p><strong>Loading.</strong> Nhận các phân mảnh đã được nhúng cùng với một siêu dữ liệu (metadata). Siêu dữ liệu này chứa các thông tin quan trọng như: bản text gốc của nội dung được nhúng, URL dẫn đến nguồn của phân mảnh đó v.v. Các vector nhúng được sử dụng như một chỉ mục để tìm kiém các phân mảnh tương tự, trong khi siêu dữ liệu được dùng để truy xuất thông tin gốc dạng văn bản nhằm bổ sung vào prompt cho LLM.</p>
+</li>
+</ul>
+<h3 id="22-retrieval-pipeline">2.2 Retrieval pipeline<a class="headerlink" href="#22-retrieval-pipeline" title="Permanent link">&para;</a></h3>
+<p>Chức năng chính của bước truy xuất này là ánh xạ đầu vào của người dùng (văn bản, hình ảnh, âm thanh,v.v.) vào cùng một không gian vector với các embedding được sử dụng làm chỉ mục trong vector DB.  Điều này cho phép chúng tìm được <span class="arithmatex">\(k\)</span> mục có độ tương đồng cao nhất (top <span class="arithmatex">\(k\)</span>) bằng cách so sánh các embedding từ kho lưu trữ vector với đầu vào của người dùng. Các mục này sau đó đóng vai trò là nội dung để bổ sung vào prompt, truyền cho LLM nhằm tạo ra câu trả lời.</p>
+<p>Thước đo được sử dụng để so sánh hai vector có thể là Euclidean hoặc Manhattan. Nhưng phổ biến nhất là thuớc đo Cosine, với giá trị bằng -1 thì vector A và B ngược chiều nhau, bằng 0 nếu chúng vuông góc, bằng 1 nếu cùng chiều.</p>
+<div class="arithmatex">\[
+\text{cosine} = 1 - \frac{A \cdot B}{\|A\| \cdot \|B\|}
+\]</div>
+<p>Một lưu ý quan trọng là, đầu vào của người dùng và các embedding trong DB phải nằm trong cùng một không gian vector. Chúng ta cần làm sạch, phân mảnh và nhúng đầu vào của người dùng bằng các hàm, mô hình và siêu tham số giống hết với các dữ liệu thô được xử lý và lưu trữ trong DB trước đó.</p>
+<h3 id="23-generation-pipeline">2.3 Generation pipeline<a class="headerlink" href="#23-generation-pipeline" title="Permanent link">&para;</a></h3>
+<p>Bước cuối cùng của hệ thống RAG là tiếp nhận đầu vào của người dùng, lấy dữ liệu đã truy xuất được, chuyển tất cả chúng đến một LLM và tạo ra một câu trả lời có giá trị. Prompt (lời nhắc) cuối cùng là kết quả của một cấu trúc bao gồm <strong>system_template</strong> (mẫu hệ thống) và <strong>prompt_template</strong> (mẫu lời nhắc) được lấp đầy bằng câu hỏi của người dùng kèm theo ngữ cảnh được trưy xuất. Có rất nhiều mẫu prompt khác nhau, tuỳ thuộc vào từng ứng dụng. Thông thường, thì mẫu prompt dưới đây thường được sử dụng.</p>
+<div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#__codelineno-0-23">23</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="hll"><span class="n">system_template</span> <span class="o">=</span> <span class="s2">"""</span>
+</span></span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="hll"><span class="s2">Bạn là một trợ lý hữu ích, luôn trả lời tất cả các câu hỏi của người dùng một cách lịch sự.</span>
+</span></span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="hll"><span class="s2">"""</span>
+</span></span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="hll"><span class="n">prompt_template</span> <span class="o">=</span> <span class="s2">"""</span>
+</span></span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="hll"><span class="s2">Hãy trả lời câu hỏi của người dùng chỉ bằng cách sử dụng ngữ cảnh được cung cấp dưới đây. </span>
+</span></span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="hll"><span class="s2">Nếu bạn không thể trả lời dựa vào ngữ cảnh này, hãy phản hồi bằng câu "Tôi không biết."</span>
+</span></span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="hll">
+</span></span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="hll"><span class="s2">Ngữ cảnh: </span><span class="si">{context}</span>
+</span></span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="hll"><span class="s2">Câu hỏi của người dùng: </span><span class="si">{user_question}</span>
+</span></span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="hll"><span class="s2">"""</span>
+</span></span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="n">user_question</span> <span class="o">=</span> <span class="s2">"&lt;câu_hỏi_của_user&gt;"</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="c1"># Bước truy xuất dữ liệu từ Vector DB dựa trên câu hỏi</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="n">retrieved_context</span> <span class="o">=</span> <span class="n">retrieve</span><span class="p">(</span><span class="n">user_question</span><span class="p">)</span> 
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="c1"># Hợp nhất các mẫu cấu trúc lại thành một Prompt hoàn chỉnh</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">system_template</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="n">prompt</span> <span class="o">+=</span> <span class="n">prompt_template</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">context</span><span class="o">=</span><span class="n">retrieved_context</span><span class="p">,</span> <span class="n">user_question</span><span class="o">=</span><span class="n">user_question</span><span class="p">)</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21"></a>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="c1"># Gửi Prompt hoàn chỉnh này đến LLM để nhận câu trả lời</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="n">answer</span> <span class="o">=</span> <span class="n">llm</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+</span></code></pre></div></td></tr></table></div>
+<p>Khi các mẫu prompt này phát triển và thay đổi theo thời gian, mỗi sự thay đổi đều nên được theo dõi và quản lý phiên bản bằng cách áp dụng các công cụ như Git, hoặc lưu trữ các mẫu prompt trong database hay là sử dụng công cụ quản lý prompt chuyên nghiệp như <strong><code>LangFuse</code></strong>.</p>
+<h3 id="24-recap-embeddings">2.4 Recap Embeddings<a class="headerlink" href="#24-recap-embeddings" title="Permanent link">&para;</a></h3>
+<p>Máy tính chỉ hiểu những con số. Do đó, <strong>Embeddings</strong> đóng vai trò là "người phiên dịch", chuyển đổi các dữ liệu phi cấu trúc (văn bản, hình ảnh, âm thanh) thành các vector. Về mặt lý thuyết, Embeddings là các biểu diễn số học dạng đặc (dense) của đối tượng, được mã hoá thành các vector trong một không gian liên tục.</p>
+<p>Mô hình AI chỉ làm việc với số, do đó việc chuyển đổi này giúp mô hình dễ dàng hiểu và xử lý thông tin. So với các kỹ thuật mã hóa truyền thống, Embeddings giải quyết được nhiều hạn chế cốt lõi:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Phương pháp</th>
+<th style="text-align: left;">Cơ chế hoạt động</th>
+<th style="text-align: left;">Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>One-hot encoding</strong></td>
+<td style="text-align: left;">Chuyển đổi mỗi từ thành một mảng gồm toàn số 0 và 1.</td>
+<td style="text-align: left;"><strong>Nhược điểm:</strong> Gây ra "lời nguyền số chiều". Số lượng từ vựng lớn <span class="arithmatex">\(\rightarrow\)</span> vector khổng lồ <span class="arithmatex">\(\rightarrow\)</span> tốn tài nguyên tính toán.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Feature hashing</strong></td>
+<td style="text-align: left;">Dùng hàm băm (hash) để ánh xạ từ vào các nhóm cố định.</td>
+<td style="text-align: left;"><strong>Nhược điểm:</strong> Dễ bị trùng lặp (collision) và không giữ được mối quan hệ ngữ nghĩa giữa các từ.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Embeddings</strong></td>
+<td style="text-align: left;">Nén thông tin vào một vector kích thước nhỏ, dày đặc.</td>
+<td style="text-align: left;"><strong>Ưu điểm:</strong> Giữ nguyên được ý nghĩa và mối quan hệ ngữ cảnh, kiểm soát chặt chẽ số lượng chiều đầu ra.</td>
+</tr>
+</tbody>
+</table>
+<p>Trước khi cơn sốt RAG và AI tạo sinh bùng nổ, khái niệm nhúng dữ liệu này vốn dĩ đã là nền tảng cho rất nhiều hệ thống cốt lõi:</p>
+<ul>
+<li>
+<p>Đại diện cho các biến phân loại (categorical variables) trong ML/DL truyền thống.</p>
+</li>
+<li>
+<p>Hệ thống đề xuất (recommender systems) tìm sự liên quan giữa người dùng và sản phẩm.</p>
+</li>
+<li>
+<p>Phân cụm (clustering) và phát hiện bất thường.</p>
+</li>
+<li>
+<p>Phân loại trực tiếp hoặc zero-shot (chọn kết quả có độ tương đồng cao nhất mà không cần huấn luyện lại).</p>
+</li>
+</ul>
+<p>Embeddings được tạo ra bởi các mô hình học sâu (Deep Learning). Các mô hình này hiểu được ngữ cảnh của dữ liệu đầu vào và phóng chiếu chúng vào không gian vector. Tùy thuộc vào loại dữ liệu, ta sẽ chọn kiến trúc phù hợp:</p>
+<ul>
+<li>
+<p><strong>Văn bản:</strong> Sử dụng các phương pháp dựa trên kiến trúc <strong>Transformer</strong> như <strong>BERT</strong> hoặc <strong>RoBERTa</strong>. Trong thực hành với <code>python</code>, bạn có thể sử dụng thư viện <code>sentence-transformers</code> của hệ sinh thái <code>Hugging Face</code> để tính toán rất nhanh gọn.</p>
+</li>
+<li>
+<p><strong>Hình ảnh:</strong> Cần sử dụng các mạng chập <strong>CNNs</strong>, tiêu biểu như kiến trúc <strong>ResNet</strong>. </p>
+</li>
+<li>
+<p><strong>Âm thanh:</strong> Sử dụng các mô hình chuyên biệt để trích xuất đặc trưng như <strong>Wav2Vec2</strong> hoặc <strong>Whisper</strong>.</p>
+</li>
+<li>
+<p><strong>Đa phương tiện (Multimodal):</strong> Nếu muốn tính khoảng cách chéo giữa hai loại dữ liệu (ví dụ: dùng văn bản để tìm hình ảnh), cần các mô hình được thiết kế để phóng chiếu cả hai vào chung một không gian vector như <strong>CLIP</strong> hoặc <strong>BLIP</strong>.</p>
+</li>
+</ul>
+<p>Để tra cứu và chọn các mô hình nhúng văn bản tốt nhất cho dự án, bạn có thể tham khảo bảng xếp hạng <strong>MTEB</strong> (Massive Text Embedding Benchmark) trên Hugging Face.</p>
+<h3 id="25-vector-db">2.5 Vector DB<a class="headerlink" href="#25-vector-db" title="Permanent link">&para;</a></h3>
+<p><ins>More on vector DBs:</ins> <strong>Vector DBs</strong> được thiết kế chuyên biệt để lưu trữ, lập chỉ mục và truy xuất các vector embeddings một cách hiệu quả. Khác với các cơ sở dữ liệu truyển thống (chỉ lưu trữ dạng vô hướng/scalar) và gặp khó khăn với độ phức tạp của dữ liệu vector. Do đó, Vector DB trơ nên mang tính sống còn đối với các tác vụ như tìm kiếm ngữ nghĩa theo thời gian thực.</p>
+<p>Hiện nay có rất nhiều các thư viện hỗ trợ việc lập chỉ mục vector như <code>FAISS</code>, rất hiệu quả trong việc tìm kiếm độ tương đồng, nhưng chúng thiếu các tính năng quản lý dữ liệu toàn diện. Vector DB hỗ trợ các thao tác CRUD (tạo, đọc, sửa, xoá), lọc theo siêu dữ liệu, khả năng mở rộng, cập nhật thời gian thực, sao lưu, tích hợp hệ sinh thái và bảo mật dữ liệu mạnh mẽ. Điều này biến chúng trở thành công cụ hàng đầu cho triển khai các ứng dụng thực tế.</p>
+<p><ins>Vector DB work:</ins> Thông thường khi thực hiện truy xuất dữ liệu trên DB truyển thống, chúng ta thường sử dụng một câu lệnh bất kì và hệ thống sẽ trả về kết quả khớp chính xác tuyệt đối (extract match). Vector DB thì khác, thay vì tìm sự trùng khớp hoàn hảo, chúng tìm kiếm những vector gần nhất so với vector truy vấn bằng cách sử dụng các thuật toán <strong>ANN</strong> (Approximate Nearest Neighbor - Láng giềng gần nhất xấp xỉ).</p>
+<p>Mặc dù các thuật toán ANN không trả về chính xác 100% giá trị cho một tìm kiếm, nhưng các thuật toán tìm kiếm chính xác tuyệt đối thường quá chậm để áp dụng trong thực tế. Các nghiên cứu đã chỉ ra việc dùng xấp xỉ các kết quả tốt nhất là đủ hiệu quả. Quy trình hoạt động có thể tóm gọn thành ba bước chính:</p>
+<ul>
+<li>
+<p><strong>Indexing.</strong> Các vector được lập chỉ mục bằng cấu trúc dữ liệu tối ưu cho không gian chiều cao. Các kỹ thuật phổ biến như <strong>HNSW</strong>, <strong>Random projection</strong>, <strong>PQ</strong> và <strong>LSH</strong>.</p>
+</li>
+<li>
+<p><strong>Querying.</strong> Hệ thống so sánh vector đầu vào với các vector đã lưu để tìm ra kết quả tương đồng nhất.</p>
+</li>
+<li>
+<p><strong>Post-processing.</strong> Tinh chỉnh lại kết quả để đảm bảo trả về các vector liên quan nhất cho người dùng.</p>
+</li>
+</ul>
+<p>Vector DB có thể lọc kết quả dựa trên các thông tin phụ. Việc lọc này có thể diễn ra trước hoặc sau khi tìm kiếm vector, mỗi cách đều có ưu/nhược điểm riêng về hiệu suất.</p>
+<p><ins>Algorithms for creating vector index.</ins> Để truy xuất nhanh trong hàng triệu vector, Vector DB không duyệt qua từng cái một mà dùng các thuật toán thông minh để gom nhóm hoặc thu gọn dữ liệu.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Thuật toán</th>
+<th style="text-align: left;">Cơ chế</th>
+<th style="text-align: left;">Giải thích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Random Projection</strong></td>
+<td style="text-align: left;">Dùng ma trận ngẫu nhiên để chiếu vector từ số chiều cao xuống thấp hơn nhưng vẫn giữ khoảng cách tương đối</td>
+<td style="text-align: left;">Giống như việc chụp ảnh cái bóng 2D của một vật thể 3D. Dữ liệu nhẹ đi nhưng vẫn có thể hình dung ra được hình dáng của chúng.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PQ</strong> (Product Quantization)</td>
+<td style="text-align: left;">Chia vector dài thành các phần nhỏ hơn, sau đó nén chúng lại thành các mã đại diện</td>
+<td style="text-align: left;">Một bức ảnh độ phân giải cực cao được nén lại thành ảnh chất lượng thấp hơn bằng cách gom các pixel màu giống nhau lại</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>LSH</strong> (Locality-sensitive hashing)</td>
+<td style="text-align: left;">Dùng hàm băm để ném các vector có độ tương đồng cao vào chung một nhóm</td>
+<td style="text-align: left;">Hệ thống sẽ cố gắng băm các vật giống nhau vào chung một chỗ dể khi tìm kiếm chúng chỉ cần lấy một giá trị trong thùng thay vì cả kho.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>HNSW</strong> (Hierarchical Navigable Small World)</td>
+<td style="text-align: left;">Xây dựng đồ thị nhiều tầng, các tầng trên cùng rất thưa thớt (để sàng lọc nhanh), các tầng dưới cùng chi tiết hơn (đề tìm chính xác)</td>
+<td style="text-align: left;">Giống như việc tìm kiếm đường trên Google Maps. Đầu tiên thu nhỏ để đi đến đường cao tốc nối các thành phố (tầng trên), khi đến nơi mới phóng to để tìm đường trong hẻm (tầng dưới). Hiện tại đây là thuật toán SOTA nhất.</td>
+</tr>
+</tbody>
+</table>
+<p><ins>DB operations.</ins> Vector DBs có nhiều điểm chung giống với các database truyển thống đảm bảo hiệu suất cao, khả năng chịu lỗi và dễ dàng quản lý trong môi trường thực tế.</p>
+<ul>
+<li>
+<p><strong>Sharding &amp; Replication.</strong> Dữ liệu được chia nhỏ trên nhiều máy chủ khác nhau, đảm bảo khả năng mở rộng. Đồng thời cũng được nhân bản, để nếu một máy chủ chết, hệ thống vẫn hoạt động bình thường.</p>
+</li>
+<li>
+<p><strong>Monitoring.</strong> Theo dõi liên tục độ trễ truy vấn, RAM, CPU và ổ cứng để ngăn chặn sự cố.</p>
+</li>
+<li>
+<p><strong>Access control.</strong> Phân quyền và các giao thức bảo mật để bảo vệ thông tin nhạy cảm.</p>
+</li>
+<li>
+<p><strong>Backups.</strong> Sao lưu tự động thường xuyên để có thể khôi phục dữ liệu, nếu hệ thống bị hỏng.</p>
+</li>
+</ul>
+<h2 id="3-advanced-rag">3. Advanced RAG<a class="headerlink" href="#3-advanced-rag" title="Permanent link">&para;</a></h2>
+<h3 id="31-nhuoc-iem-cua-vanilla-rag">3.1 Nhược điểm của vanilla RAG<a class="headerlink" href="#31-nhuoc-iem-cua-vanilla-rag" title="Permanent link">&para;</a></h3>
+<p>Khung RAG được trình bày trong <a href="#2-rag-architecture">vanilla-rag</a> không giải quyết được các vấn đề nền tảng có ảnh hưởng đến chất lượng truy xuất và sinh câu trả lời ở một số khía cạnh như:</p>
+<ul>
+<li>
+<p>Các tài liệu được truy xuất có liên quan đến câu hỏi của người dùng không?</p>
+</li>
+<li>
+<p>Ngữ cảnh được truy xuất có đủ để trả lời câu hỏi của người dùng không?</p>
+</li>
+<li>
+<p>Có thông tin dư thừa nào chỉ tăng thêm độ nhiễu cho prompt được bổ sung không?</p>
+</li>
+<li>
+<p>Độ trễ của bước truy xuất có đáp ứng được yêu cầu của người dùng?</p>
+</li>
+<li>
+<p>Cần phải làm gì nếu không thể tạo ra một câu trả lời hợp lệ bằng thông tin đã truy xuất.</p>
+</li>
+</ul>
+<p>Từ những vấn đề này, có thể nhận thấy rằng cần phải có một module đánh giá mạnh mẽ cho hệ thống RAG, có khả năng định lượng và đo lường được chất lượng của dữ liệu được truy xuất cũng như câu trả lời được tạo ra so với câu hỏi của người dùng. Bên cạnh đó, cần cải tiến khung RAG để giải quyết trực tiếp các hạn chế truy xuất ngay trong thuật toán. </p>
+<p>Do đó, hệ thống RAG nâng cao có thể được tối ưu hoá ở ba giai đoạn khác nhau:</p>
+<ul>
+<li>
+<p><strong>Pre-retrieval.</strong> Tập trung vào cấu trúc và tiền xử lý dữ liệu nhằm tối ưu hoá việc lập chỉ mục cũng như tối ưu hoá câu truy vấn.</p>
+</li>
+<li>
+<p><strong>Retrieval.</strong> Xoay quanh việc cải thiện các mô hình nhúng, lọc siêu dữ liệu để cải thiện tìm kiếm vector.</p>
+</li>
+<li>
+<p><strong>Post-retrieval.</strong> Lọc bỏ nhiễu khỏi các tài liệu được truy xuất, nén prompt truóc khi đưa vào LLM sinh câu trả lời.</p>
+</li>
+</ul>
+<h3 id="32-pre-retrieval">3.2 Pre-retrieval<a class="headerlink" href="#32-pre-retrieval" title="Permanent link">&para;</a></h3>
+<p>Các bước tiền truy xuất được thực hiện theo hai hướng:</p>
+<ul>
+<li>
+<p><strong>Data indexing.</strong> Luồng nạp dữ liệu RAG, chủ yếu được triển khai trong các module làm sạch hoặc phân mảnh để tiền xử lý dữ liệu giúp việc lập chỉ mục tốt hơn.</p>
+</li>
+<li>
+<p><strong>Query optimization.</strong> Thuật toán được thực hiện trực tiếp trên câu truy vấn của người dùng trước khi nhúng và truy xuất các phân mảnh từ cơ sở dữ liệu vector.</p>
+</li>
+</ul>
+<p><ins>Data indexing.</ins> Đối với việc lập chỉ mục bằng các vector nhúng, hầu hết các kỹ thuật tập trung vào việc tiền xử lý và cấu trúc dữ liệu tốt hơn để cải thiện truy xuất, chẳng hạn như:</p>
+<ul>
+<li>
+<p><strong>Sliding window.</strong> Kỹ thuật cửa sổ trượt tạo ra sự chồng chéo giữa các phân mảnh văn bản, đảm bảo ngữ cảnh quan trọng gần ranh giới giữa các phân mảnh được giữa giữ lại, tăng cường độ chính xác khi truy xuất. Kỹ thuật này thường có lợi trong lĩnh vực như tài liệu pháp lý, bài báo khoa học, hồ sơ y tế, nơi thông tin quan trọng thường kéo dài qua nhiều phần.</p>
+</li>
+<li>
+<p><strong>Enhancing data granularity.</strong> Kỹ thuật nhằm tăng cường độ chi tiết của dữ liệu bằng việc làm sạch, loại bỏ các chi tiết không liên quan, xác minh và cập nhật các thông tin lỗi thời. Một tập dữ liệu sạch và chính xác cho phép truy xuất sắc bén hơn.</p>
+</li>
+<li>
+<p><strong>Metadata.</strong> Thêm các trường như URL, ID, ngày tháng bên ngoài hoặc đánh dấu chương, phần giúp lọc kết quả hiệu quả trong quá trình truy xuất.</p>
+</li>
+<li>
+<p><strong>Optimizing index structures.</strong> Dựa trên các phương pháp chỉ mục dữ liệu khác nhau, chẳng hạn như kích thước phân mảnh đa dạng và các chiến lược đa chỉ mục.</p>
+</li>
+<li>
+<p><strong>Small-to-big.</strong> Thuật tóan tách biệt các phân mảnh được dùng để truy xuất và ngữ cảnh được đưa vào prompt để sinh câu trả lời cuối cùng. Thuật toán dùng một đoạn văn bản nhỏ để tính toán vector nhúng, đồng thời lưu giữ đoạn văn bản đó cùng với một cửa sổ rộng hơn xung quanh nó trong siêu dữ liệu. Nhờ đó, việc dùng các phân mảnh nhỏ giúp tăng dộ chính xác khi truy xuất, trong khi ngữ cảnh lớn cung cấp nhiều thông tin cho LLM. </p>
+</li>
+</ul>
+<p><ins>Query optimization.</ins> Về mặt tối ưu hoá truy vấn, có thể tận dụng các kỹ thuật định tuyến truy vấn, viết lại truy vấn và mở rộng truy vấn để tinh chỉnh thêm thông tin truy xuất cho LLM:</p>
+<ul>
+<li>
+<p><strong>Query routing.</strong> Dựa trên câu hỏi của user, hệ thống có thể phải tương tác với nhiều loại dữ liệu khác nhau và truy vấn từng danh mục theo nhiều cách khác nhau. Kỹ thuật này dược dùng để quyết định hành động nào cần thực hiện dựa trên đầu vào, tương tự như câu lệnh <code>if-else</code>. Tuy nhiên, các quyết định này được đưa ra bằng ngôn ngữ tự nhiên thay vì câu lệnh logic.</p>
+</li>
+<li>
+<p><strong>Query rewriting.</strong> Câu hỏi ban đầu của user có thể không khớp hoàn hảo với cách dữ liệu hệ thống được xử lý. Kỹ thuật này giải quyết vấn đề bằng cách định dạng lại câu hỏi để khớp tốt hơn với thông tin đã được lập chỉ mục như diễn giải lại, thay thế từ đồng nghĩa, chia nhỏ thành nhiều truy vấn con và cho LLM đưa ra câu trả giả định truóc cho câu hỏi sau đó cả câu hỏi gốc và giả định được đưa vào truy xuất.</p>
+</li>
+<li>
+<p><strong>Query expansion.</strong> Làm phong phú câu hỏi bằng cách thêm các kỹ thuật hoặc khái niệm bổ sung, tạo ra các góc nhìn khác nhau cho cùng một câu hỏi.</p>
+</li>
+<li>
+<p><strong>Self-query.</strong> Ánh xạ các truy vấn phi cấu trúc thành có cấu trúc. LLM xác định các thực thể, sự kiện và mối quan hệ quan trọng. Những yếu tố này dùng làm tham số lọc để thu hẹp không gian tìm kiếm vector. </p>
+</li>
+</ul>
+<h3 id="33-retrieval">3.3 Retrieval<a class="headerlink" href="#33-retrieval" title="Permanent link">&para;</a></h3>
+<p>Tương tự như <a href="#32-pre-retrieval">pre-retrieval</a> thì truy xuất cũng được tối ưu hoá theo hai hướng cơ bản:</p>
+<ul>
+<li>
+<p><strong>Embedding models.</strong> Cải thiện các mô hình nhúng được sử dụng trong quá trình mã hoá các tài liệu đã phân mảnh và tại thời điểm suy luận (lúc người dùng đặt câu hỏi), để biến đổi đầu vào của người dùng.</p>
+</li>
+<li>
+<p><strong>Database filter and search features.</strong> Tận dụng các tính năng lọc và tìm kiếm database. Bước này chỉ sử dụng tại thời điểm suy luận khi phải truy xuất các phân mảnh tương đồng nhất dựa trên đầu vào của user.</p>
+</li>
+</ul>
+<p>Khi cải thiện các mô hình nhúng, thông thường ta phải fine-tune các mô hình nhúng đã được huấn luyện sẵn để điều chỉnh sao cho phù hợp với thuật ngữ chuyên nghành và sắc thái riêng trong lĩnh vực, đặc biệt đối với các lĩnh vực có thuật ngữ liên tục thay đổi hoặc từ ngữ hiếm gặp.</p>
+<p>Tuy nhiên việc fine-tune một mô hình tiêu tốn rất nhiều tài nguyên tính toán và nhân lực. Thay vào đó, có thể tận dụng các mô hình hướng dẫn để dẫn dắt quá trình tạo vector nhúng bằng prompt nhắm vào từng lĩnh vực cụ thể. Có một số kỹ thuật cải thiện việc truy xuất bằng cách tận dụng các tính năng lọc và tìm kiếm cổ điển của database như:</p>
+<ul>
+<li>
+<p><strong>Hybrid search.</strong> Đây là sự pha trộn tìm kiếm dựa trên vector và từ khoá. Vì tìm kiếm dựa trên từ khoá rất xuất sắc trong việc xác định các tài liệu chứa từ khoá cụ thể khi mà tác vụ đòi hỏi độ chính xác tuyệt đối. Tìm kiếm vector tuy mạnh mẽ nhưng có thể khó khăn trong việc tìm kiếm các kết quả khớp chính xác, bù lại thì lại rất tốt trong việc tìm kiếm những điểm tương đồng ngữ nghĩa và tổng quát hơn. Phương pháp này sẽ được xây dựng trên hai luồng độc lập này sau đó được chuẩn hoá và hợp nhất.</p>
+</li>
+<li>
+<p><strong>Filtered vector search.</strong> Phương pháp tìm kiếm này tận dụng chỉ mục siêu dữ liệu để lọc các từ khoá cụ thể bên trong siêu dữ liệu. Khác với tìm kiếm lai chúng chạy song song hai thuật toán ngữ nghĩa rồi gộp lại, phương pháp này chỉ thực hiện truy xuất vector một lần duy nhất, nhưng thêm các điều kiện lọc (có thể trước và sau quá trình truy xuất vector) nhằm gạt bỏ các kết quả không thoả mãn điều kiện, giúp LLM tập trung vào đúng phần dữ liệu mong muốn.</p>
+</li>
+</ul>
+<h3 id="34-post-retrieval">3.4 Post-retrieval<a class="headerlink" href="#34-post-retrieval" title="Permanent link">&para;</a></h3>
+<p>Cách tối ưu hoá hậu truy xuất được thực hiện duy nhất trên dữ liệu đã được truy xuất nhằm đảm bảo hiệu suất của LLM không bị suy giảm bởi các vấn đề như cửa sổ ngữ cảnh bị giới hạn hoặc dữ liệu nhiễu. Tương tự như hai giai đoạn <a href="#32-pre-retrieval">pre-retrieval</a> và <a href="#33-retrieval">retrieval</a>, post-retrieval cũng có hai phương pháp phổ biến:</p>
+<ul>
+<li>
+<p><strong>Prompt compression.</strong> Loại bỏ các chi tiết không cần thiết trong khi vẫn giữ lại tinh hoa của dữ liệu.</p>
+</li>
+<li>
+<p><strong>Re-ranking.</strong> Sử dụng một mô hình dạng mã hoá chéo, để chấm điểm múc độ khớp giữa đầu vào của user và chunk đã được truy xuất. Các mục được truy xuất sẽ được sắp xếp dựa trên điểm số này. Chỉ có top N kết quả tốt nhất được giữ lại làm dữ liệu liên quan nhất.</p>
+</li>
+</ul>
+<p>Tất cả các kỹ thuật được đề cập ở phía trên đểu không phải là danh sách đầy đủ tất cả các giải pháp tiềm năng. Đây chỉ là những ví dụ để có cái nhìn trực giác về những gì mà chúng ta có thể hoặc nên tối ưu trong toàn bộ pipeline RAG. Các kỹ thuật này thay đổi rất nhiều tuỳ thuộc vào từng loại dữ liệu. Các kỹ thuật phía trê sẽ không hoạt động nếu như làm việc với dữ liệu đa phương thức vì chúng chỉ được thiết kế cho văn bản.</p>
+<!-- <div class="figure-environment">
+    <div class="subfigure-container"> <figure class="subfigure">
+            <img src="/knowledge-base/ai-in-action/rag_pipeline.png" alt="" style="width: 70%; height: auto;">
+        </figure>
+    </div>
+</div> -->
+
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:ai-architecture" class="md-tag">ai-architecture</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:gen-ai" class="md-tag">gen-ai</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:rag" class="md-tag">rag</a>
+      
+    
+  </nav>
+
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 16:02:18 +07">December 3, 2026</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Created">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="July 7, 2026 08:52:39 +07">July 7, 2026</span>
+  </span>
+
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+  <form class="md-feedback" name="feedback" hidden>
+    <fieldset>
+      <legend class="md-feedback__title">
+        Was this page helpful?
+      </legend>
+      <div class="md-feedback__inner">
+        <div class="md-feedback__list">
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="This page was helpful" data-md-value="1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 9v12H1V9zm4 12a2 2 0 0 1-2-2V9c0-.55.22-1.05.59-1.41L14.17 1l1.06 1.06c.27.27.44.64.44 1.05l-.03.32L14.69 8H21a2 2 0 0 1 2 2v2c0 .26-.05.5-.14.73l-3.02 7.05C19.54 20.5 18.83 21 18 21zm0-2h9.03L21 12v-2h-8.79l1.13-5.32L9 9.03z"/></svg>
+            </button>
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="This page could be improved" data-md-value="0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15V3h4v12zM15 3a2 2 0 0 1 2 2v10c0 .55-.22 1.05-.59 1.41L9.83 23l-1.06-1.06c-.27-.27-.44-.64-.44-1.06l.03-.31.95-4.57H3a2 2 0 0 1-2-2v-2c0-.26.05-.5.14-.73l3.02-7.05C4.46 3.5 5.17 3 6 3zm0 2H5.97L3 12v2h8.78l-1.13 5.32L15 14.97z"/></svg>
+            </button>
+          
+        </div>
+        <div class="md-feedback__note">
+          
+            <div data-md-value="1" hidden>
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Thanks for your feedback! Glad this note was helpful.
+            </div>
+          
+            <div data-md-value="0" hidden>
+              
+              
+                
+              
+              
+              
+                
+                
+              
+                Thanks for your feedback! Help improve this note by
+  <a href="https://github.com/nthaihoc/open-notes-hub/issues/new?title=[Feedback]%20Lecture%2001.%20Vallina%20RAG&body=**Page:**%20/knowledge-base/rag/01-vanilla-rag/%0A%0A**What%20could%20be%20improved%20(typo,%20math%20derivation,%20code%20example,%20etc.)?:**%0A" target="_blank" rel="noopener">opening an issue on GitHub</a>.
+
+            </div>
+          
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../fastapi/01-overview/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lesson 01. Overview and Project Setup">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.41 16.58 10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Lesson 01. Overview and Project Setup
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../tags/" class="md-footer__link md-footer__link--next" aria-label="Next: Tags">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Tags
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Built with ❤️ by <a href="https://github.com/nthaihoc">Thai Hoc Nguyen</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://nthaihoc.github.io/open-notes-hub/about-me/" target="_blank" rel="noopener" title="About Me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M224 336c74.6 0 138.4-46.4 164-112h4c13.3 0 24-10.7 24-24v-80c0-13.3-10.7-24-24-24h-4C362.4 30.4 298.6-16 224-16S85.6 30.4 60 96h-4c-13.3 0-24 10.7-24 24v80c0 13.3 10.7 24 24 24h4c25.6 65.6 89.4 112 164 112M208 80h32c53 0 96 43 96 96s-43 96-96 96h-32c-53 0-96-43-96-96s43-96 96-96M16 484.6c0 15.1 12.3 27.4 27.4 27.4H96v-48c0-17.7 14.3-32 32-32h192c17.7 0 32 14.3 32 32v48h52.6c15.1 0 27.4-12.3 27.4-27.4 0-59.8-31.9-112.2-79.6-141C316 369.1 271.8 384 224 384s-92-14.9-128.4-40.4C47.9 372.4 16 424.8 16 484.6m167.3-343.1c-.9-3.3-3.9-5.5-7.3-5.5s-6.4 2.2-7.3 5.5l-6 21.2-21.2 6c-3.3.9-5.5 3.9-5.5 7.3s2.2 6.4 5.5 7.3l21.2 6 6 21.2c.9 3.3 3.9 5.5 7.3 5.5s6.4-2.2 7.3-5.5l6-21.2 21.2-6c3.3-.9 5.5-3.9 5.5-7.3s-2.2-6.4-5.5-7.3l-21.2-6zM152 488v24h48v-24c0-13.3-10.7-24-24-24s-24 10.7-24 24m120-24c-13.3 0-24 10.7-24 24v24h48v-24c0-13.3-10.7-24-24-24"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/nthaihoc" target="_blank" rel="noopener" title="GitHub (@nthaihoc)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://ictu.edu.vn" target="_blank" rel="noopener" title="University of Information and Communication Technology (ICTU)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:nthoc.ictu@gmail.com" target="_blank" rel="noopener" title="Email (nthoc.ictu@gmail.com)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["announce.dismiss","content.action.edit","content.action.view","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../../../assets/javascripts/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>

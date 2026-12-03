@@ -1,0 +1,1896 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kho tài liệu mở — Nơi hệ thống hóa và chia sẻ hành trình nghiên cứu AI của Nguyễn Thái Học: Course Notes, Research Logs, Knowledge Base.">
+      
+      
+      
+        <link rel="canonical" href="https://nthaihoc.github.io/open-notes-hub/courses/computer-vision-foundations/02-optimization/">
+      
+      
+      
+      
+        <link rel="prev" href="../01-dl-loss-function/">
+      
+      
+        <link rel="next" href="../../large-language-models/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.svg">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Optimization - OpenNotesHub</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+  
+  
+    
+      
+      
+      
+      
+    
+  
+  
+  <style>:root{.md-tag{--md-tag-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m5.41%2021%20.71-4h-4l.35-2h4l1.06-6h-4l.35-2h4l.71-4h2l-.71%204h6l.71-4h2l-.71%204h4l-.35%202h-4l-1.06%206h4l-.35%202h-4l-.71%204h-2l.71-4h-6l-.71%204zM9.53%209l-1.06%206h6l1.06-6z%22/%3E%3C/svg%3E');}}</style>
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CGeist+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Geist Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-TP5ZD0ZS49"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-TP5ZD0ZS49",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-TP5ZD0ZS49",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="OpenNotesHub" class="md-header__button md-logo" aria-label="OpenNotesHub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4M5 21h14"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenNotesHub
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Optimization
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="cyan"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/nthaihoc/open-notes-hub" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nthaihoc/open-notes-hub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  Course Notes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../knowledge-base/" class="md-tabs__link">
+          
+  
+  Knowledge Base
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../tags/" class="md-tabs__link">
+        
+  
+  Tags
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../about-me/" class="md-tabs__link">
+        
+  
+  About Me
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="OpenNotesHub" class="md-nav__button md-logo" aria-label="OpenNotesHub" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4M5 21h14"/></svg>
+
+    </a>
+    OpenNotesHub
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nthaihoc/open-notes-hub" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14c-3.36 0-4.46 1.35-4.82 2.24C9.25 16.7 10 17.76 10 19a3 3 0 0 1-3 3 3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V7.83A2.99 2.99 0 0 1 4 5a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83v5.29c.88-.65 2.16-1.12 4-1.12 2.67 0 3.56-1.34 3.85-2.23A3.01 3.01 0 0 1 14 7a3 3 0 0 1 3-3 3 3 0 0 1 3 3c0 1.34-.88 2.5-2.09 2.86C17.65 11.29 16.68 14 13 14m-6 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M7 4a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m10 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nthaihoc/open-notes-hub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Course Notes
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Course Notes
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../applied-machine-learning/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.33 12.91c.09 1.55-.62 3.04-1.89 3.95l.77 1.49c.23.45.26.98.06 1.45-.19.47-.58.84-1.06 1l-.79.25a1.687 1.687 0 0 1-1.86-.55L14.44 18c-.89-.15-1.73-.53-2.44-1.1-.5.15-1 .23-1.5.23-.88 0-1.76-.27-2.5-.79-.53.16-1.07.23-1.62.22-.79.01-1.57-.15-2.3-.45a4.1 4.1 0 0 1-2.43-3.61c-.08-.72.04-1.45.35-2.11-.29-.75-.32-1.57-.07-2.33C2.3 7.11 3 6.32 3.87 5.82c.58-1.69 2.21-2.82 4-2.7 1.6-1.5 4.05-1.66 5.83-.37.42-.11.86-.17 1.3-.17 1.36-.03 2.65.57 3.5 1.64 2.04.53 3.5 2.35 3.58 4.47.05 1.11-.25 2.2-.86 3.13.07.36.11.72.11 1.09m-5-1.41c.57.07 1.02.5 1.02 1.07a1 1 0 0 1-1 1h-.63c-.32.9-.88 1.69-1.62 2.29.25.09.51.14.77.21 5.13-.07 4.53-3.2 4.53-3.25a2.59 2.59 0 0 0-2.69-2.49 1 1 0 0 1-1-1 1 1 0 0 1 1-1c1.23.03 2.41.49 3.33 1.3.05-.29.08-.59.08-.89-.06-1.24-.62-2.32-2.87-2.53-1.25-2.96-4.4-1.32-4.4-.4-.03.23.21.72.25.75a1 1 0 0 1 1 1c0 .55-.45 1-1 1-.53-.02-1.03-.22-1.43-.56-.48.31-1.03.5-1.6.56-.57.05-1.04-.35-1.07-.9a.97.97 0 0 1 .88-1.1c.16-.02.94-.14.94-.77 0-.66.25-1.29.68-1.79-.92-.25-1.91.08-2.91 1.29C6.75 5 6 5.25 5.45 7.2 4.5 7.67 4 8 3.78 9c1.08-.22 2.19-.13 3.22.25.5.19.78.75.59 1.29-.19.52-.77.78-1.29.59-.73-.32-1.55-.34-2.3-.06-.32.27-.32.83-.32 1.27 0 .74.37 1.43 1 1.83.53.27 1.12.41 1.71.4q-.225-.39-.39-.81a1.038 1.038 0 0 1 1.96-.68c.4 1.14 1.42 1.92 2.62 2.05 1.37-.07 2.59-.88 3.19-2.13.23-1.38 1.34-1.5 2.56-1.5m2 7.47-.62-1.3-.71.16 1 1.25zm-4.65-8.61a1 1 0 0 0-.91-1.03c-.71-.04-1.4.2-1.93.67-.57.58-.87 1.38-.84 2.19a1 1 0 0 0 1 1c.57 0 1-.45 1-1 0-.27.07-.54.23-.76.12-.1.27-.15.43-.15.55.03 1.02-.38 1.02-.92"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Applied Machine Learning
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Applied Machine Learning
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applied-machine-learning/09-support-vector-machines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Support Vector Machines
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../applied-machine-learning/10-decision-trees.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  None
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m8.5 13.5 2.5 3 3.5-4.5 4.5 6H5m16 1V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Computer Vision Foundations
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_2_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Computer Vision Foundations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-dl-loss-function/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Loss Function in Deep Learning
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Optimization
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Optimization
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#premilinaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Premilinaries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gradient-descent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gradient Descent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gradient-descent-for-linear-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gradient Descent for Linear Regression
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convex-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convex Problems
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stochastic-batch-and-mini-batch-gradient-descent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stochastic, Batch and Mini-Batch Gradient Descent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../large-language-models/" class="md-nav__link ">
+              
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Large Language Models
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Large Language Models
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../large-language-models/03-attention-mechanisms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lesson 03. Attention Mechanisms Knowledge Base
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../knowledge-base/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Knowledge Base
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Knowledge Base
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FastAPI Tutorials
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  FastAPI Tutorials
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../knowledge-base/fastapi/01-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lesson 01. Overview and Project Setup
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RAG Framework
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  RAG Framework
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../knowledge-base/rag/01-vanilla-rag/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 7v2h2v8h2V7z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Lecture 01. Vallina RAG
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about-me/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About Me
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#premilinaries" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Premilinaries
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gradient-descent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gradient Descent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gradient-descent-for-linear-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Gradient Descent for Linear Regression
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#convex-problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Convex Problems
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stochastic-batch-and-mini-batch-gradient-descent" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stochastic, Batch and Mini-Batch Gradient Descent
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+<style>
+  .md-content__inner { position: relative; }
+  .md-content__inner > .md-content__button { position: absolute; top: 1.1rem; right: 0; margin: 0; }
+  .md-content__inner > .md-content__button + .md-content__button { right: 1.8rem; }
+  .page-banner:has(.page-banner__title) ~ h1:first-of-type { display: none; }
+</style>
+
+<div class="page-banner">
+    
+    
+    <h1 class="page-banner__title">Optimization</h1>
+    
+
+    
+
+    
+</div>
+
+
+                  
+
+  
+    <a href="https://github.com/nthaihoc/open-notes-hub/edit/main/docs/courses/computer-vision-foundations/02-optimization.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+      </span>
+      <span class="md-visually-hidden">Edit this page</span>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/nthaihoc/open-notes-hub/raw/main/docs/courses/computer-vision-foundations/02-optimization.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <span aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.11.89 2 2 2h12c1.11 0 2-.89 2-2V8zm4 18H6V4h7v5h5zm-8.46-4.35 2.09 2.09L10.35 19 7 15.65l3.35-3.35 1.28 1.26zm7.46 0L13.65 19l-1.27-1.26 2.09-2.09-2.09-2.09 1.27-1.26z"/></svg>
+      </span>
+      <span class="md-visually-hidden">View source of this page</span>
+    </a>
+  
+
+
+<h1 id="optimization"></center>Optimization</center><a class="headerlink" href="#optimization" title="Permanent link">&para;</a></h1>
+<h2 id="premilinaries">Premilinaries<a class="headerlink" href="#premilinaries" title="Permanent link">&para;</a></h2>
+<p>Hàm mất mát của mô hình phụ thuộc hoàn toàn vào các tham số của mô hình vì việc tìm ra các tham số làm cho hàm mất mát đạt giá trị nhỏ nhất là bài toán cần được giải quyết. Nói một cách đơn giản quá trình tối ưu hoá mô hình có thể mô tả qua hai bước:</p>
+<ul>
+<li>
+<p>Tính toán đạo hàm (derivatives) của hàm loss liên quan đến các tham số.</p>
+</li>
+<li>
+<p>Cập nhật tham số dựa vào gradients để làm hàm chi phí nhỏ lại.</p>
+</li>
+</ul>
+<p>Các bước này được lặp đi lặp lại và chúng ta hi vọng rằng có thể tìm thấy một cực tiểu toàn cục khiến cho hàm loss đạt giá trị nhỏ nhất.</p>
+<h2 id="gradient-descent">Gradient Descent<a class="headerlink" href="#gradient-descent" title="Permanent link">&para;</a></h2>
+<p>Để dữ liệu có thể khớp với mô hình, giả sử ta có một training set <span class="arithmatex">\((\mathbf{x}_i, \mathbf{y}_i)\)</span> là các cặp input/output. Ta cần tìm bộ tham số <span class="arithmatex">\(\phi\)</span> cho mô hình <span class="arithmatex">\(\mathbf{f}[\mathbf{x}_i, \phi]\)</span> để ánh xạ đầu vào <span class="arithmatex">\(\mathbf{x}_i\)</span> tới giá trị đầu ra <span class="arithmatex">\(\mathbf{y}_i\)</span>. Hàm mất mát <span class="arithmatex">\(L[\phi]\)</span> của mô hình trả về giá trị sai số của mô hình. Mục tiêu của thuật toán tối ưu là tìm kiếm bộ tham số <span class="arithmatex">\(\phi\)</span> để cho hàm loss đạt giá trị nhỏ nhất:</p>
+<div class="arithmatex">\[
+\begin{equation}
+\hat{\phi} = \mathop{\operatorname{argmin}}_{\phi} \bigl[L[\phi]\bigr]
+\end{equation}
+\]</div>
+<p>Có rất nhiều thuật toán tối ưu hoá, nhưng đa số chúng dều có xu hướng tìm kiếm bằng việc lặp đi lặp lại trong qúa training. Một phương pháp đơn gỉan nhất trong số này đó là <strong>gradient descent</strong>. Về cơ bản thuật toán này sẽ lặp đi lặp lại 2 bước với bộ tham số khởi tạo <span class="arithmatex">\(\phi = [\phi_0, 
+\phi_1, \dots, \phi_N]^{T}\)</span></p>
+<ul>
+<li><strong>Step 1.</strong> Tính toán đạo hàm của loss với các tham số:</li>
+</ul>
+<div class="arithmatex">\[
+\begin{equation}
+\frac{\partial L}{\partial \phi} = 
+\begin{bmatrix}
+\frac{\partial L}{\partial \phi_0} \\[1.5ex]
+\frac{\partial L}{\partial \phi_1} \\[1.5ex]
+\vdots \\[1.5ex]
+\frac{\partial L}{\partial \phi_N}
+\end{bmatrix}
+\end{equation}
+\]</div>
+<ul>
+<li><strong>Step 2.</strong> Cập nhật các tham số bằng rule:</li>
+</ul>
+<div class="arithmatex">\[
+\begin{equation}
+\phi_j \leftarrow \phi_j - \alpha \cdot \frac{\partial L}{\partial \phi_j}; \quad \text{với}~j \in \{0, 1\}
+\end{equation}
+\]</div>
+<p>Trong đó <span class="arithmatex">\(\alpha\)</span> là một số dương vô hướng xác định mức độ cập nhật của tham số. Đầu tiên ta sẽ tính toán gradient của loss function ở vị trí hiện tại, điều này xác định độ lớn (độ cao) của chúng. Sau đó, di chuyển một khoảng cách nhỏ <span class="arithmatex">\(\alpha\)</span> để đẩy loss xuống dốc. Tham số <span class="arithmatex">\(\alpha\)</span> này chính là <strong>learning rate</strong>. Trong quá trình training chúng có thể cố định hoặc có thể thay đổi tuỳ thuộc vào chiến luọc tinh chỉnh nhằm tìm ra một gía trị giúp cho loss fucntion tốt nhất.</p>
+<h2 id="gradient-descent-for-linear-regression">Gradient Descent for Linear Regression<a class="headerlink" href="#gradient-descent-for-linear-regression" title="Permanent link">&para;</a></h2>
+<p>Trong bài toán hồi quy tuyến tính với dữ liệu là 1D mô hình <span class="arithmatex">\(\mathbf{f}[x, \phi]\)</span> ánh xạ dầu vào vô hướng <span class="arithmatex">\(x\)</span> thành đầu ra vô hướng <span class="arithmatex">\(y\)</span> với vector tham số <span class="arithmatex">\(\phi = [\phi_0, \phi_1]^T\)</span> lần lượt là <strong>intercept</strong> (hệ số chặn) và <strong>slope</strong> (hệ số góc):</p>
+<div class="arithmatex">\[
+\begin{equation}
+y = \mathbf{f}[x, \phi] = \phi_0 + \phi_1 x
+\end{equation}
+\]</div>
+<p>Hàm loss của Linear Regression được biểu diễn bằng tổng sai số bình phương của <span class="arithmatex">\(I\)</span> điểm dữ liệu <span class="arithmatex">\(\{x_i, y_i\}\)</span>:</p>
+<div class="arithmatex">\[
+\begin{equation}
+\begin{align*}
+L[\phi] = \sum_{i=1}^I l_i 
+&amp;= \sum_{i=1}^I \left(\mathbf{f}[x_i, \phi] - y_i\right)^2 \\
+&amp;= \sum_{i=1}^{I} (\phi_0 + \phi_ix_1 - y_i)^2
+\end{align*}
+\end{equation}
+\]</div>
+<p>Đạo hàm của toàn bộ hàm loss (gradient) chính là tổng đạo hàm riêng của từng mẫu dữ liệu:</p>
+<div class="arithmatex">\[
+\begin{equation}
+\frac{\partial L}{\partial \phi} = \sum_{i=1}^{I} \frac{\partial l_i}{\partial \phi}
+\end{equation}
+\]</div>
+<p>Đạo hàm riêng của từng mẫu dữ liệu theo vector tham số <span class="arithmatex">\(\phi\)</span> được tính bởi:</p>
+<div class="arithmatex">\[
+\begin{equation}
+\frac{\partial l_i}{\partial \phi} =
+\begin{bmatrix}
+\frac{\partial l_i}{\partial \phi_1} \\[1.5ex]
+\frac{\partial l_i}{\partial \phi_1}
+\end{bmatrix} =
+\begin{bmatrix}
+2(\theta_0 + \theta_1x_i - y_i) \\[1.5ex]
+2x_i(\theta_0 + \theta_1x_i - y_i) \\
+\end{bmatrix}
+\end{equation}
+\]</div>
+<p><strong>Chain Rule - Đạo hàm theo quy tắc chuỗi.</strong> Đặt <span class="arithmatex">\(u = (\theta_0 + \theta_1x_i - y_i)\)</span>, khi đó <span class="arithmatex">\(l_i = u^2\)</span>. Theo quy tắc chuỗi, đạo hàm của <span class="arithmatex">\(u^2\)</span> theo một biến <span class="arithmatex">\(j\)</span> là: <span class="arithmatex">\(\frac{\partial (u^2)}{\partial j} = 2u \cdot \frac{\partial u}{\partial j}\)</span>. Vì vậy:</p>
+<ul>
+<li>
+<p>Đạo hàm của <span class="arithmatex">\(u\)</span> theo <span class="arithmatex">\(\phi_0\)</span> sẽ bằng 1.</p>
+</li>
+<li>
+<p>Đạo hàm của <span class="arithmatex">\(u\)</span> theo <span class="arithmatex">\(\phi_1\)</span> sẽ bằng <span class="arithmatex">\(x_i\)</span>.</p>
+</li>
+</ul>
+<p>Thế vào ta thu được công thức 7. Sau khi có vector gradient tổng <span class="arithmatex">\(\frac{\partial L}{\partial \phi}\)</span>, thuật toán gradient descent sẽ cập nhật từng tham số độc lập theo công thức 3.</p>
+<h2 id="convex-problems">Convex Problems<a class="headerlink" href="#convex-problems" title="Permanent link">&para;</a></h2>
+<p>Hàm chi phí (loss function) của mô hình hồi quy tuyến tính luôn luôn có một điểm cực tiểu duy nhất (global minimum). Về bản chất, đạo hàm của hồi quy tuyến tính có hình dạng giống như một chiếc bát (hàm lồi - convex). Dù cho các tham số có được khởi tạo ngẫu nhiên ở bất kỳ vị trí nào, thuật toán tối ưu cũng sẽ luôn hội tụ về đáy của chiếc bát đó.</p>
+<p>Tuy nhiên, hàm loss của các mô hình phi tuyến (bao gồm cả mạng nơ-ron nông và mạng nơ-ron sâu) lại không may mắn như vậy, vì chúng không phải là hàm lồi (non-convex).</p>
+<p>Hãy tưởng tượng rằng, hình dáng hàm chi phí của các mô hình <strong>phi tuyến</strong> giống như các ngọn núi cao thấp nhấp nhô được xếp sát nhau. Việc tìm kiếm nghiệm tối ưu lúc này là một bài toán cực kỳ khó khăn vì bề mặt này chứa rất nhiều điểm cực tiểu địa phương (local minimum) và các điểm yên ngựa (saddle points). </p>
+<p>Ba khái niệm cơ bản cần phân biệt:</p>
+<ul>
+<li>
+<p><strong>Global Minimum (Cực tiểu toàn cục):</strong> Đây là điểm thấp nhất trên toàn bộ bề mặt tối ưu. Đây là đích đến lý tưởng nhất của quá trình huấn luyện.</p>
+</li>
+<li>
+<p><strong>Local Minimum (Cực tiểu địa phương):</strong> Đây là những điểm trũng nằm trên sườn núi. Tại đó, nó thấp hơn tất cả các điểm xung quanh, nhưng không phải là điểm thấp nhất của toàn bộ bề mặt. Thuật toán rất dễ bị kẹt tại đây.</p>
+</li>
+<li>
+<p><strong>Saddle Points (Điểm yên ngựa):</strong> Đây là một điểm đặc biệt. Trong không gian 2D, nó giống như trung tâm của một chiếc cầu trượt bốn hướng (hai hướng dốc lên và hai hướng dốc xuống). Tại điểm này, đạo hàm bằng 0, nhưng nó không phải là điểm cực tiểu (vì có hướng vẫn dốc xuống) cũng không phải là cực đại (vì có hướng vẫn dốc lên). Trong không gian đa chiều của mạng Nơ-ron, Saddle Points xuất hiện thường xuyên hơn rất nhiều so với Local Minimum.</p>
+</li>
+</ul>
+<h2 id="stochastic-batch-and-mini-batch-gradient-descent">Stochastic, Batch and Mini-Batch Gradient Descent<a class="headerlink" href="#stochastic-batch-and-mini-batch-gradient-descent" title="Permanent link">&para;</a></h2>
+<p>Với các mô hình đơn giản có ít tham số, chúng ta có thể tìm được global minimum thông qua hai cách tiếp cận cơ bản:</p>
+<ul>
+<li>
+<p><strong>Grid Search / Random Search:</strong> Tìm kiếm vét cạn hoặc ngẫu nhiên các giá trị tham số trên không gian tối ưu.</p>
+</li>
+<li>
+<p><strong>Random Restarts:</strong> Lặp đi lặp lại quá trình khởi tạo Gradient Descent tại nhiều vị trí xuất phát khác nhau, sau đó chọn ra bộ tham số mang lại giá trị hàm loss nhỏ nhất.</p>
+</li>
+</ul>
+<p>Tuy nhiên, mạng nơ-ron sâu có tới hàng triệu, thậm chí hàng tỷ tham số, việc tiếp cận theo cách trên là hoàn toàn không khả thi. Việc sử dụng Gradient Descent để tìm kiếm cực tiểu toàn cục cho hàm loss trong không gian đa chiều là một thách thức lớn.</p>
+<p><strong>Batch Gradient Descent (BGD).</strong> 
+Giả sử ta có một tập dữ liệu gồm <span class="arithmatex">\(\operatorname{I}\)</span> mẫu. BGD chính là việc tính đạo hàm và cập nhật trọng số một lần duy nhất trên toàn bộ tập dữ liệu. Do được tính đạo hàm trên toàn bộ dữ liệu nên đường đi của thuật toán là hoàn toàn xác định. Tuy nhiên, nếu không may rơi vào một điểm local minimum, chúng sẽ bị kẹt ở đó mãi mãi. Thuật toán chỉ biết đi xuống, không thể tự nhảy ra ngoài để tìm đến những vùng trũng sâu hơn.</p>
+<p><strong>Stochastic Gradient Descent (SGD) và Mini-batch GD.</strong> 
+Phương pháp này khắc phục hạn chế của BGD bằng việc chỉ tính đạo hàm trên một mẫu dữ liệu duy nhất (SGD thuần túy) hoặc một nhóm nhỏ dữ liệu (mini-batch). Vì chỉ nhìn vào một phần nhỏ dữ liệu nên hướng đi được tính toán chỉ là ước lượng gần đúng. Trong các mẫu dữ liệu này có thể chứa nhiễu (noise).</p>
+<p>Nhìn chung về tổng thể, hướng di chuyển của đạo hàm vẫn là đi xuống dốc. Nhưng ở từng bước cập nhật, do chứa nhiễu nên đường đi của chúng không bằng phẳng mà sẽ <strong>zig-zag</strong>. Điều này vô tình lại là một điều có lợi, giúp cho thuật toán đang bị kẹt ở một local minimum có thể thoát ra khỏi điểm đó để rơi xuống một hố sâu hơn, và mang lại hy vọng tìm được global minimum.</p>
+<p><strong>Batches and Epoch Concept.</strong> 
+Tại mỗi một lần lặp iteration <span class="arithmatex">\((t)\)</span>, thuật toán lựa chọn ra một tập con ngẫu nhiên (minibatch) từ tập dữ liệu huấn luyện và tính toán đạo hàm trên toàn bộ mẫu thuộc tập con này. Với mỗi subset, tham số <span class="arithmatex">\(\phi\)</span> của model được cập nhật tại vòng lặp thứ <span class="arithmatex">\(t\)</span> là:</p>
+<div class="arithmatex">\[
+\begin{equation}
+\phi_{t+1} \leftarrow \phi_t - \alpha \cdot \sum_{i \in \mathcal{B}_t} \frac{\partial \ell_i[\phi_t]}{\partial \phi}
+\end{equation}
+\]</div>
+<p>Trong đó:
+- <span class="arithmatex">\(\mathcal{B}_t\)</span> là tập hợp chứa chỉ số (indices) của các cặp dữ liệu trong batch hiện tại <span class="arithmatex">\((t)\)</span>.</p>
+<ul>
+<li>
+<p><span class="arithmatex">\(\ell_i\)</span> là giá trị loss của mẫu dữ liệu thứ <span class="arithmatex">\((i)\)</span>.</p>
+</li>
+<li>
+<p><span class="arithmatex">\(\sum_{i \in \mathcal{B}_t} \ell_i\)</span> chính là loss của toàn bộ mini-batch.</p>
+</li>
+</ul>
+<p>Các batch thường được lấy mẫu không hoàn lại (without replacement) - tức là không trùng lặp. Thuật toán sẽ duyệt qua các mẫu cho đến khi sử dụng hết toàn bộ dữ liệu, sau đó mới xáo trộn và bắt đầu lấy mẫu lại từ đầu. Mỗi một lượt mô hình di qua hết toàn bộ tập training được gọi là một <strong>epoch</strong>.</p>
+<p><strong>Features of SGD.</strong></p>
+<ul>
+<li>
+<p><strong>Hiệu quả &amp; Tổng quát hóa:</strong> Tính đạo hàm trên mini-batch giúp tiết kiệm chi phí tính toán so với việc dùng toàn bộ dữ liệu. Dù có nhiễu, các bước cập nhật vẫn có ý nghĩa, và thực tế chứng minh mô hình dùng SGD thường khái quát hóa (generalization) tốt hơn trên dữ liệu mới.</p>
+</li>
+<li>
+<p><strong>Vượt qua các bẫy của hàm Loss:</strong> Yếu tố nhiễu giúp mô hình thoát khỏi các hố lõm nông (Local Minimum). Tại điểm yên ngựa (Saddle Point) nơi gradient toàn cục bằng 0, xác suất để một batch ngẫu nhiên có gradient lớn vẫn rất cao, tạo cú hích giúp mô hình tiếp tục di chuyển.</p>
+</li>
+<li>
+<p><strong>Tính công bằng &amp; Hội tụ thực tế:</strong> Việc bốc mẫu không hoàn lại trong 1 epoch đảm bảo mọi dữ liệu đều đóng góp công bằng. SGD không hội tụ tuyệt đối (đứng yên hoàn toàn) do nhiễu, nhưng khi gần đáy, gradient rất nhỏ khiến tham số dần ổn định và thường tìm được các Local Minimum rất tốt (gần Global Minimum).</p>
+</li>
+<li>
+<p><strong>Lịch trình Tốc độ học (Learning Rate Schedule):</strong> Tốc độ học <span class="arithmatex">\(\alpha\)</span> thường giảm dần theo thời gian. Giai đoạn đầu giữ <span class="arithmatex">\(\alpha\)</span> cao để khám phá (explore) các vùng trũng hợp lý; giai đoạn sau giảm <span class="arithmatex">\(\alpha\)</span> thấp để tinh chỉnh (fine-tune) tham số quanh vùng tối ưu.</p>
+</li>
+</ul>
+
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:adam" class="md-tag">adam</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:cervical-cancer-cytology" class="md-tag">cervical cancer cytology</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:classification" class="md-tag">classification</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:deep-leanring" class="md-tag">deep leanring</a>
+      
+    
+      
+      
+      
+      
+        <a href="../../../tags/#tag:gradient-descent" class="md-tag">gradient-descent</a>
+      
+    
+  </nav>
+
+
+
+
+
+
+
+
+  
+    
+  
+  
+    
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Last update">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 3, 2026 18:56:11 +07">December 3, 2026</span>
+  </span>
+
+    
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Created">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14.47 15.08 11 13V7h1.5v5.25l3.08 1.83c-.41.28-.79.62-1.11 1m-1.39 4.84c-.36.05-.71.08-1.08.08-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 .37-.03.72-.08 1.08.69.1 1.33.32 1.92.64.1-.56.16-1.13.16-1.72 0-5.5-4.5-10-10-10S2 6.5 2 12s4.47 10 10 10c.59 0 1.16-.06 1.72-.16-.32-.59-.54-1.23-.64-1.92M18 15v3h-3v2h3v3h2v-3h3v-2h-3v-3z"/></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="November 19, 2026 22:33:35 +07">November 19, 2026</span>
+  </span>
+
+    
+    
+    
+  </aside>
+
+
+  
+
+
+
+  <form class="md-feedback" name="feedback" hidden>
+    <fieldset>
+      <legend class="md-feedback__title">
+        Was this page helpful?
+      </legend>
+      <div class="md-feedback__inner">
+        <div class="md-feedback__list">
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="This page was helpful" data-md-value="1">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 9v12H1V9zm4 12a2 2 0 0 1-2-2V9c0-.55.22-1.05.59-1.41L14.17 1l1.06 1.06c.27.27.44.64.44 1.05l-.03.32L14.69 8H21a2 2 0 0 1 2 2v2c0 .26-.05.5-.14.73l-3.02 7.05C19.54 20.5 18.83 21 18 21zm0-2h9.03L21 12v-2h-8.79l1.13-5.32L9 9.03z"/></svg>
+            </button>
+          
+            <button class="md-feedback__icon md-icon" type="submit" title="This page could be improved" data-md-value="0">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15V3h4v12zM15 3a2 2 0 0 1 2 2v10c0 .55-.22 1.05-.59 1.41L9.83 23l-1.06-1.06c-.27-.27-.44-.64-.44-1.06l.03-.31.95-4.57H3a2 2 0 0 1-2-2v-2c0-.26.05-.5.14-.73l3.02-7.05C4.46 3.5 5.17 3 6 3zm0 2H5.97L3 12v2h8.78l-1.13 5.32L15 14.97z"/></svg>
+            </button>
+          
+        </div>
+        <div class="md-feedback__note">
+          
+            <div data-md-value="1" hidden>
+              
+              
+                
+              
+              
+              
+                
+                
+              
+              Thanks for your feedback! Glad this note was helpful.
+            </div>
+          
+            <div data-md-value="0" hidden>
+              
+              
+                
+              
+              
+              
+                
+                
+              
+                Thanks for your feedback! Help improve this note by
+  <a href="https://github.com/nthaihoc/open-notes-hub/issues/new?title=[Feedback]%20Optimization&body=**Page:**%20/courses/computer-vision-foundations/02-optimization/%0A%0A**What%20could%20be%20improved%20(typo,%20math%20derivation,%20code%20example,%20etc.)?:**%0A" target="_blank" rel="noopener">opening an issue on GitHub</a>.
+
+            </div>
+          
+        </div>
+      </div>
+    </fieldset>
+  </form>
+
+
+                
+
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../01-dl-loss-function/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Loss Function in Deep Learning">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.41 16.58 10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Loss Function in Deep Learning
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../large-language-models/" class="md-footer__link md-footer__link--next" aria-label="Next: Large Language Models (LLMs)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Large Language Models (LLMs)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Built with ❤️ by <a href="https://github.com/nthaihoc">Thai Hoc Nguyen</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://nthaihoc.github.io/open-notes-hub/about-me/" target="_blank" rel="noopener" title="About Me" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M224 336c74.6 0 138.4-46.4 164-112h4c13.3 0 24-10.7 24-24v-80c0-13.3-10.7-24-24-24h-4C362.4 30.4 298.6-16 224-16S85.6 30.4 60 96h-4c-13.3 0-24 10.7-24 24v80c0 13.3 10.7 24 24 24h4c25.6 65.6 89.4 112 164 112M208 80h32c53 0 96 43 96 96s-43 96-96 96h-32c-53 0-96-43-96-96s43-96 96-96M16 484.6c0 15.1 12.3 27.4 27.4 27.4H96v-48c0-17.7 14.3-32 32-32h192c17.7 0 32 14.3 32 32v48h52.6c15.1 0 27.4-12.3 27.4-27.4 0-59.8-31.9-112.2-79.6-141C316 369.1 271.8 384 224 384s-92-14.9-128.4-40.4C47.9 372.4 16 424.8 16 484.6m167.3-343.1c-.9-3.3-3.9-5.5-7.3-5.5s-6.4 2.2-7.3 5.5l-6 21.2-21.2 6c-3.3.9-5.5 3.9-5.5 7.3s2.2 6.4 5.5 7.3l21.2 6 6 21.2c.9 3.3 3.9 5.5 7.3 5.5s6.4-2.2 7.3-5.5l6-21.2 21.2-6c3.3-.9 5.5-3.9 5.5-7.3s-2.2-6.4-5.5-7.3l-21.2-6zM152 488v24h48v-24c0-13.3-10.7-24-24-24s-24 10.7-24 24m120-24c-13.3 0-24 10.7-24 24v24h48v-24c0-13.3-10.7-24-24-24"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/nthaihoc" target="_blank" rel="noopener" title="GitHub (@nthaihoc)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://ictu.edu.vn" target="_blank" rel="noopener" title="University of Information and Communication Technology (ICTU)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="m48 195.8 209.2 86.1c9.8 4 20.2 6.1 30.8 6.1s21-2.1 30.8-6.1l242.4-99.8c9-3.7 14.8-12.4 14.8-22.1s-5.8-18.4-14.8-22.1L318.8 38.1c-9.8-4-20.2-6.1-30.8-6.1s-21 2.1-30.8 6.1L14.8 137.9C5.8 141.6 0 150.3 0 160v296c0 13.3 10.7 24 24 24s24-10.7 24-24zm48 71.7V384c0 53 86 96 192 96s192-43 192-96V267.4l-142.9 58.9c-15.6 6.4-32.2 9.7-49.1 9.7s-33.5-3.3-49.1-9.7L96 267.4z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:nthoc.ictu@gmail.com" target="_blank" rel="noopener" title="Email (nthoc.ictu@gmail.com)" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../..","features":["announce.dismiss","content.action.edit","content.action.view","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.sections","navigation.tabs","navigation.top","navigation.tracking","search.highlight","toc.follow"],"redirect":null,"search":"../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../../../assets/javascripts/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
