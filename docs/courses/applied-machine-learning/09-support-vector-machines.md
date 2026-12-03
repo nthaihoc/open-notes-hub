@@ -18,7 +18,7 @@ tags:
 <div class="figure-environment">
     <div class="subfigure-container">
         <figure class="subfigure">
-            <img src="../../../assets/images/aml_l08_svm.png" alt="Minh họa SVM" style="width: 70%; height: auto;">
+            <img src="../../assets/images/aml_l08_svm.png" alt="Minh họa SVM" style="width: 70%; height: auto;">
         </figure>
     </div>
 </div>
@@ -76,7 +76,7 @@ Trong thực tế, dữ liệu hiếm khi tách biệt tuyến tính hoàn hảo
 <div class="figure-environment">
     <div class="subfigure-container">
         <figure class="subfigure">
-            <img src="../../../assets/images/aml_l08_soft_hard_margin.png" alt="">
+            <img src="../../assets/images/aml_l08_soft_hard_margin.png" alt="">
         </figure>
     </div>
 </div>
@@ -173,7 +173,7 @@ Tuy nhiên, tích vô hướng $\left[\mathbf{x}^{(i)}\right]^\top \mathbf{x}^{(
 <div class="figure-environment">
     <div class="subfigure-container">
         <figure class="subfigure">
-            <img src="../../../assets/images/aml_08_svm_nonlinear.png" alt="">
+            <img src="../../assets/images/aml_08_svm_nonlinear.png" alt="">
         </figure>
     </div>
 </div>
