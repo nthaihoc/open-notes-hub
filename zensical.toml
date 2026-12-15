@@ -53,12 +53,12 @@ extra_javascript = [
 
 exclude_docs = """
 iai-lab/
-research/
 assets/sources/
 """
 
 draft_docs = """
 *.vi.md
+research/
 """
 
 [project.theme]
