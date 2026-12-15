@@ -80,15 +80,7 @@ hide:
 
 My AI journey began with undergraduate research at [ICTU](https://ictu.edu.vn)[^ictu] under the mentorship of [Dr. Xuan-Thi Tran](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate)[^ttxuan]. I then joined [IAST](https://iast.ictu.edu.vn)[^iast], progressing from a Computer Vision Intern to an official AI Engineer under the guidance of [Dr. Xuan-Lam Dinh](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate)[^dxlam] and [Dr. Van-Khanh Tran](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi)[^tvkhanh], building practical AI solutions for **healthcare** (medical imaging) and **education** (speech processing and pronunciation assessment) alongside academic research.
 
-Later, I graduated from the **AI IN ACTION** intensive training program at **VinUniversity**, including a two-month hands-on engineering stint at **VinSmart Future**, sharpening my ability to architect and deliver production-ready AI systems. Currently, I am actively expanding into **LLMs**[^llm], **VLMs**[^vlm], and **MLOps/LLMOps** to master the end-to-end model lifecycle. To me, AI is more than just algorithms-it is a tool to solve real-world problems cleanly and create lasting impact.
-
-[^ictu]: University of Information and Communication Technology, Thai Nguyen, Vietnam
-[^iast]: Institute of Applied Science and Technology - ICTU
-[^llm]: Large Language Models
-[^vlm]: Vision-Language Models
-[^ttxuan]: Deputy Director, International Training Institute - ICTU.
-[^dxlam]: Director, Institute of Applied Science and Technology – ICTU.
-[^tvkhanh]: Director, Institute of Artificial Intelligence – ICTU.
+Later, I graduated from the **AI IN ACTION** intensive training program at **VinUniversity**, including a two-month hands-on engineering stint at **VinSmart Future**, sharpening my ability to architect and deliver production-ready AI systems. Currently, I am actively expanding into **LLMs (Large Language Models)**, **VLMs (Vision-Language Models)**, and **MLOps/LLMOps** to master the end-to-end model lifecycle. To me, AI is more than just algorithms-it is a tool to solve real-world problems cleanly and create lasting impact.
 
 ## News
 
@@ -96,10 +88,8 @@ Later, I graduated from the **AI IN ACTION** intensive training program at **Vin
 - **[09/2026]** One research paper accepted for publication at the 5th [ICTA]()[^icta] 2026 in Hai Phong.
 - **[05/2026]** Admitted to the second cohort of the AI IN ACTION training program at **VinUniversity**.
 - **[08/2024]** Promoted to official AI Engineer at [IAST](https://iast.ictu.edu.vn).
-- **[07/2024]** Two research papers accepted for publication and oral presentation at the 3rd International Conference on Advances in Information and Communication Technology (ICTA 2024) in Phu Tho.
+- **[07/2024]** Two research papers accepted for publication and oral presentation at the 3rd ICTA in Phu Tho.
 - **[08/2023]** Joined [IAST](https://iast.ictu.edu.vn) as a Computer Vision Intern.
-
-[^icta]: International Conference on Advances in Information and Communication Technology
 
 ## Tech Stack & Skills
 
@@ -152,3 +142,15 @@ Later, I graduated from the **AI IN ACTION** intensive training program at **Vin
     **Keywords:** `Customer Segmentation` `RFM` `K-means Clustering` `Hadoop` `Spark`
 
 </div>
+
+[^ictu]: University of Information and Communication Technology, Thai Nguyen, Vietnam
+
+[^ttxuan]: Deputy Director, International Training Institute - ICTU.
+
+[^iast]: Institute of Applied Science and Technology - ICTU
+
+[^dxlam]: Director, Institute of Applied Science and Technology – ICTU.
+
+[^tvkhanh]: Director, Institute of Artificial Intelligence – ICTU.
+
+[^icta]: International Conference on Advances in Information and Communication Technology
