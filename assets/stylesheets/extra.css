@@ -1,0 +1,79 @@
+/* global and layout grids settings */
+
+.md-main__inner:has(.md-sidebar--primary[hidden]):has(.md-sidebar--secondary[hidden]) .md-content {
+  width: 100%;
+  max-width: 736px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* heading setting and paragraph formatting */
+
+.md-typeset {
+  font-size: 0.8rem; 
+}
+
+.md-typeset p {
+  text-align: left;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  font-size: 0.75rem;
+}
+
+.md-typeset .footnote {
+  font-size: 0.7rem;
+}
+
+.md-typeset .md-content__button {
+  margin-bottom: 0.5rem;
+}
+
+/* Wrapper arithmatex: gánh toàn bộ margin ngoài */
+div.arithmatex {
+  margin: 1.1em 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* Span trung gian do arithmatex sinh ra */
+div.arithmatex > span {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+/* KaTeX display: margin = 0, để wrapper gánh (tránh cộng dồn) */
+span.katex-display,
+.katex-display {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset ul > li::marker {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset hr {
+  border: 0;
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--md-accent-fg-color),
+    transparent
+  );
+  margin: 0;
+}
+
+/* table settings for markdown tables without any class attribute, including width, padding, colors, and hover effects */
+
+.md-typeset table:not([class]),
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  font-size: 0.75rem;
+}
