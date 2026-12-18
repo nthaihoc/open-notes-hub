@@ -1,7 +1,5 @@
 ---
-template: banner.html
 title: "Support Vector Machines"
-url_img: assets/images/aml_l08_banner.png
 tags:
   - machine learning
   - supervised learning

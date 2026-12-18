@@ -1,7 +1,5 @@
 ---
-template: banner.html
 title: Loss Function in Deep Learning
-url_img: assets/images/dl_lxx_loss_function.png
 tags:
   - classification
   - cross-entropy
