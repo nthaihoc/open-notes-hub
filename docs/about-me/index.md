@@ -7,6 +7,11 @@ hide:
 
 <!-- <h1>About Me</h1> -->
 
+## Bio
+
+👋 I am **Nguyen Thai Hoc**, an AI Research Engineer specializing in Computer Vision and Machine Learning.
+
+
 <div style="text-align:center;" markdown="1">
 
 | <img src="../assets/images/nguyen_thai_hoc.jpeg" alt="Nguyen Thai Hoc Avatar" width="180" height="180" style="border-radius: 50%; object-fit: cover;"> |
@@ -16,13 +21,9 @@ hide:
 
 </div>
 
-## Bio
+My journey in artificial intelligence began during my undergraduate studies at the [University of Information and Communication Technology](https://ictu.edu.vn) (ICTU), where I conducted early research under the mentorship of [Dr. Xuan-Thi Tran](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate). I subsequently joined the [Institute of Applied Science and Technology](https://iast.ictu.edu.vn) (IAST), advancing from a Computer Vision Intern to an AI Engineer under the guidance of [Dr. Xuan-Lam Dinh](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate) and [Dr. Van-Khanh Tran](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi). At IAST, I combined academic research with the development of applied solutions in medical imaging for healthcare and speech processing and pronunciation assessment for education.
 
-👋 I am **Nguyen Thai Hoc**, an AI Research Engineer specializing in Computer Vision and Machine Learning.
-
-My research background began during my undergraduate studies at the [University of Information and Communication Technology](https://ictu.edu.vn) (ICTU) under the mentorship of [Dr. Xuan-Thi Tran](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate). I subsequently joined the [Institute of Applied Science and Technology](https://iast.ictu.edu.vn) (IAST), progressing from a Computer Vision Intern to an AI Engineer under the guidance of [Dr. Xuan-Lam Dinh](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate) and [Dr. Van-Khanh Tran](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi). At IAST, I focused on developing applied AI systems for healthcare (medical imaging) and education (speech processing and pronunciation assessment) alongside academic research.
-
-Later, I completed the AI IN ACTION intensive training program at [VinUniversity](https://vinuni.edu.vn/), which included a two-month engineering stint at [VinSmart Future](https://duhat.vn/) focused on architecting production-ready AI systems. Currently, I am expanding my work into Large Language Models, Vision-Language Models, and MLOps/LLMOps to master the end-to-end model lifecycle. My goal is to bridge rigorous algorithmic research with reliable, scalable deployment for real-world impact.
+To further sharpen my systems engineering capabilities, I completed the intensive AI IN ACTION training program at [VinUniversity](https://vinuni.edu.vn/), which included a two-month engineering residency at [VinSmart Future](https://duhat.vn/) focused on architecting scalable, production-ready systems. Today, my work centers on Large Language Models (LLMs), Vision-Language Models (VLMs), and MLOps/LLMOps mastering the end-to-end model lifecycle to bridge rigorous algorithmic research with reliable, real-world deployment.
 
 ## News
 

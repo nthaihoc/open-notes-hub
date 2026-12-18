@@ -46,8 +46,8 @@ hide:
 
 Contributions from the community are warmly welcomed! Whether you are fixing a typo, clarifying a mathematical derivation, adding code examples, or expanding an existing topic, every improvement helps make this resource better. Please check out [how to contribute](https://github.com/nthaihoc/open-notes-hub/blob/main/README.md#contributing) in the repository.
 
-<div style="text-align: center;" markdown="1">
-| :material-card-account-mail-outline: **Let's Keep in Touch** |
-| :--- |
-| <ul markdown><li markdown="span">:fontawesome-brands-github: Follow open-source projects on [@GitHub](https://github.com/nthaihoc/open-notes-hub).</li><li markdown="span">:material-web: Follow my personal work on my [@Portfolio](https://nthaihoc.github.io/open-notes-hub/about-me/).</li><li markdown="span">:material-email-outline: Drop me an [@Email](mailto:nthoc.ictu@gmail.com).</li></ul> |
-</div>
+**Let's Keep in Touch:**
+
+- :fontawesome-brands-github: Follow open-source projects on [@GitHub](https://github.com/nthaihoc/open-notes-hub).
+- :material-web: Follow my personal work on my [@Portfolio](https://nthaihoc.github.io/open-notes-hub/about-me/).
+- Drop me an [@Email](mailto:nthoc.ictu@gmail.com).
