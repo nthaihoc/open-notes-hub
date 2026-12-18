@@ -72,7 +72,6 @@ research/
 
 [project.theme]
 variant = "modern"
-custom_dir = "docs/includes/"
 favicon = "assets/images/favicon.svg"
 language = "en"
 features = [
