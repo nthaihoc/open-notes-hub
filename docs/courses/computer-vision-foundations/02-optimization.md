@@ -1,5 +1,4 @@
 ---
-template: banner.html
 title: Optimization
 tags:
   - deep leanring
