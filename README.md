@@ -1,26 +1,22 @@
-<p style="text-align: center;">
+<p align="center">
   <img src="docs/assets/images/ods_stickers.jpg" alt="" style="display: block; margin: 0 auto 6px auto;">
   <sub>Image source: <a href="https://ods.ai" target="_blank">Open Data Science community (ods.ai)</a></sub>
 </p>
 
-<h1 style="text-align: center; margin-bottom: 0px;">OpenNotesHub</h1>
+<h1 align="center" style="margin-bottom: 0px;">OpenNotesHub</h1>
 
-<p style="text-align: center; margin-top: 0px">
+<p align="center" style="margin-top: 0px">
   A curated digital garden for AI Engineering, Course Notes and Technical Knowledge.
 </p>
 
-<div align="center" markdown="1">
+<div align="center">
 
-[![License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=1F2937&logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![Build](https://img.shields.io/github/actions/workflow/status/nthaihoc/open-notes-hub/ci.yml?style=flat-square&label=build&labelColor=1F2937&logo=githubactions&logoColor=white)](https://github.com/nthaihoc/open-notes-hub/actions)
-[![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&labelColor=1F2937&logo=python&logoColor=white)](https://www.python.org/)
-[![Zensical](https://img.shields.io/badge/zensical-powered-526CFE?style=flat-square&labelColor=1F2937&logo=markdown&logoColor=white)](https://zensical.org/)
-[![Stars](https://img.shields.io/github/stars/nthaihoc/open-notes-hub?style=flat-square&labelColor=1F2937&color=FBBF24&logo=github&logoColor=white)](https://github.com/nthaihoc/open-notes-hub/stargazers)
-
-[![Live Website](https://img.shields.io/badge/Live_Website-2563EB?style=flat-square&logo=google-chrome&logoColor=white)](https://nthaihoc.github.io/open-notes-hub/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-7C3AED?style=flat-square&logo=aboutdotme&logoColor=white)](https://nthaihoc.github.io/open-notes-hub/about-me/)
-[![Scholar](https://img.shields.io/badge/Scholar-34A853?style=flat-square&logo=google-scholar&logoColor=white)](https://scholar.google.com/citations?user=SvS3rssAAAAJ&hl=vi)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:thaihoc.ictu@gmail.com)
+[![Website](https://img.shields.io/badge/website-live-0EA5E9?style=flat-square&labelColor=1E293B&logo=googlechrome&logoColor=white)](https://nthaihoc.github.io/open-notes-hub/)
+[![Build](https://img.shields.io/github/actions/workflow/status/nthaihoc/open-notes-hub/ci.yml?style=flat-square&label=build&labelColor=1E293B&logo=githubactions&logoColor=white)](https://github.com/nthaihoc/open-notes-hub/actions)
+[![Zensical](https://img.shields.io/badge/zensical-powered-4F46E5?style=flat-square&labelColor=1E293B&logo=markdown&logoColor=white)](https://zensical.org/)
+[![Python](https://img.shields.io/badge/python-3.12%2B-3B82F6?style=flat-square&labelColor=1E293B&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/license-MIT-10B981?style=flat-square&labelColor=1E293B&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/nthaihoc/open-notes-hub?style=flat-square&label=stars&labelColor=1E293B&color=6366F1&logo=github&logoColor=white)](https://github.com/nthaihoc/open-notes-hub/stargazers)
 
 </div>
 
