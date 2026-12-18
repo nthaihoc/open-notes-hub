@@ -1,156 +1,55 @@
 ---
 title: About Me
 hide:
-  - navigation
-  - toc
-  - feedback
+- navigation
+- toc
 ---
 
-<style>
-.md-typeset > h1:first-of-type {
-    display: none;
-}
+<!-- <h1>About Me</h1> -->
 
-.profile-card {
-    clear: both;
-    width: 100%;
-    padding: 2rem 1.5rem;
-    border: 1px solid var(--md-default-fg-color--lightest);
-    border-radius: 12px;
-    background-color: var(--md-default-bg-color);
-    text-align: center;
-}
+<div style="text-align:center;" markdown="1">
 
-.profile-img {
-    border-radius: 50%;
-    width: 200px;
-    height: 200px;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto 1rem auto;
-    border: 3px solid var(--md-primary-fg-color--light, #e0e0e0);
-}
-
-.pub-img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-    margin: 0 auto;
-    border: 2px solid var(--md-primary-fg-color--light, #e0e0e0);
-    border-radius: 10px;
-}
-
-.md-typeset .text-center {
-    text-align: center;
-}
-
-.icon-row {
-    margin-bottom: 0;
-}
-
-.md-typeset .icon-row a {
-    margin: 0 8px;
-    font-size: 1.25em;
-    text-decoration: none;
-    border-bottom: none;
-}
-</style>
-
-<div class="profile-card" markdown>
-
-<img src="../assets/images/nguyen_thai_hoc.jpeg" class="profile-img" alt="Nguyen Thai Hoc Avatar">
-
-<p class="text-center" markdown="span"><b>:material-head-cog-outline: AI Research Engineer</b></p>
-
-<p class="text-center icon-row" markdown="span">
-    <a href="https://nthaihoc.github.io/about-me" title="Portfolio">:octicons-home-16:</a>
-    <a href="mailto:thaihocit02@gmail.com" title="Email">:material-email:</a>
-    <a href="https://github.com/nthaihoc" title="GitHub">:simple-github:</a>
-    <a href="https://scholar.google.com/citations?user=SvS3rssAAAAJ&hl=vi" title="Google Scholar">:material-school:</a>
-    <a href="../assets/files/cv_nthoc_aiengineer.pdf" title="CV">:material-text-box-edit:</a>
-</p>
+| <img src="../assets/images/nguyen_thai_hoc.jpeg" alt="Nguyen Thai Hoc Avatar" width="180" height="180" style="border-radius: 50%; object-fit: cover;"> |
+| :---: |
+| **:material-head-cog-outline: AI Research Engineer** |
+| [:octicons-home-16:](https://nthaihoc.github.io/about-me "Portfolio") &nbsp;&nbsp; [:material-email:](mailto:thaihocit02@gmail.com "Email") &nbsp;&nbsp; [:simple-github:](https://github.com/nthaihoc "GitHub") &nbsp;&nbsp; [:material-school:](https://scholar.google.com/citations?user=SvS3rssAAAAJ&hl=vi "Google Scholar") &nbsp;&nbsp; [:material-text-box-edit:](../assets/files/cv_nthoc_aiengineer.pdf "CV") |
 
 </div>
 
 ## Bio
 
-👋 Hello! I am **Nguyen Thai Hoc**, an **AI Research Engineer** with a core focus on **Computer Vision** and **Machine Learning**.
+👋 I am **Nguyen Thai Hoc**, an AI Research Engineer specializing in Computer Vision and Machine Learning.
 
-My AI journey began with undergraduate research at [ICTU](https://ictu.edu.vn)[^ictu] under the mentorship of [Dr. Xuan-Thi Tran](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate)[^ttxuan]. I then joined [IAST](https://iast.ictu.edu.vn)[^iast], progressing from a Computer Vision Intern to an official AI Engineer under the guidance of [Dr. Xuan-Lam Dinh](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate)[^dxlam] and [Dr. Van-Khanh Tran](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi)[^tvkhanh], building practical AI solutions for **healthcare** (medical imaging) and **education** (speech processing and pronunciation assessment) alongside academic research.
+My research background began during my undergraduate studies at the [University of Information and Communication Technology](https://ictu.edu.vn) (ICTU) under the mentorship of [Dr. Xuan-Thi Tran](https://scholar.google.com/citations?hl=vi&user=gSVGCr4AAAAJ&view_op=list_works&sortby=pubdate). I subsequently joined the [Institute of Applied Science and Technology](https://iast.ictu.edu.vn) (IAST), progressing from a Computer Vision Intern to an AI Engineer under the guidance of [Dr. Xuan-Lam Dinh](https://scholar.google.com/citations?hl=vi&user=YCPMvdoAAAAJ&view_op=list_works&sortby=pubdate) and [Dr. Van-Khanh Tran](https://scholar.google.com/citations?user=UB25SuUAAAAJ&hl=vi). At IAST, I focused on developing applied AI systems for healthcare (medical imaging) and education (speech processing and pronunciation assessment) alongside academic research.
 
-Later, I graduated from the **AI IN ACTION** intensive training program at **VinUniversity**, including a two-month hands-on engineering stint at **VinSmart Future**, sharpening my ability to architect and deliver production-ready AI systems. Currently, I am actively expanding into **LLMs (Large Language Models)**, **VLMs (Vision-Language Models)**, and **MLOps/LLMOps** to master the end-to-end model lifecycle. To me, AI is more than just algorithms-it is a tool to solve real-world problems cleanly and create lasting impact.
+Later, I completed the AI IN ACTION intensive training program at [VinUniversity](https://vinuni.edu.vn/), which included a two-month engineering stint at [VinSmart Future](https://duhat.vn/) focused on architecting production-ready AI systems. Currently, I am expanding my work into Large Language Models, Vision-Language Models, and MLOps/LLMOps to master the end-to-end model lifecycle. My goal is to bridge rigorous algorithmic research with reliable, scalable deployment for real-world impact.
 
 ## News
 
-- **[10/2026]** Graduated from the AI IN ACTION intensive training program at VinUniversity, including a two-month hands-on engineering stint at VinSmart Future.
-- **[09/2026]** One research paper accepted for publication at the 5th [ICTA]()[^icta] 2026 in Hai Phong.
-- **[05/2026]** Admitted to the second cohort of the AI IN ACTION training program at **VinUniversity**.
-- **[08/2024]** Promoted to official AI Engineer at [IAST](https://iast.ictu.edu.vn).
-- **[07/2024]** Two research papers accepted for publication and oral presentation at the 3rd ICTA in Phu Tho.
-- **[08/2023]** Joined [IAST](https://iast.ictu.edu.vn) as a Computer Vision Intern.
+- **[10/2026]** Graduated from the AI IN ACTION intensive training program at VinUniversity, following a two-month hands-on engineering stint at VinSmart Future.
+- **[09/2026]** Had one research paper accepted at the 5th International Conference on Advances in Information and Communication Technology (ICTA) 2026 in Hai Phong.
+- **[05/2026]** Admitted to the second cohort of the AI IN ACTION training program at VinUniversity.
+- **[08/2024]** Promoted to official AI Engineer at IAST.
+- **[07/2024]** Had two research papers accepted for oral presentation at the 3rd ICTA 2024 in Phu Tho.
+- **[08/2023]** Joined IAST as a Computer Vision Intern.
 
 ## Tech Stack & Skills
 
 - **Programming:** `Python` `C/C++`
-  
 - **ML/DL Framework:** `PyTorch` `TensorFlow` `OpenCV` `Scikit-Learn` `Hugging Face`
-  
 - **Data Processing & Storage:** `NumPy` `Pandas` `Apache Spark` `Hadoop` `PostgreSQL` `MongoDB`
-  
 - **Deployment & Engineering Tools:** `Docker` `FastAPI` `MLflow` `Streamlit` `Git / GitHub` `Linux`
 
 ## Publications
 
-<div class="grid cards" markdown>
+1. Ngoc-Thien Vu, <u>Thai-Hoc Nguyen</u>, and Van-Khanh Tran. **Improving Drug-Drug Interaction Prediction via SHAP-Based Feature Selection and Ensemble Learning**. *In International Conference on Advances in Information and Communication Technology (ICTA)*, 2026. 
+    
+    [[BibTex](https://nthaihoc.github.io/open-notes-hub/assets/files/03_icta2026.bib)] [[PDF](https://nthaihoc.github.io/open-notes-hub/assets/files/03_icta2026.pdf)]
 
-- <img src="../assets/images/03_icta2026.png" class="pub-img" alt="ICTA 2026">
+2. Thi-Xuan Tran and <u>Thai-Hoc Nguyen</u>. **An Automatic Machine Learning Based Customer Segmentation Model with RFM Analysis**. *In International Conference on Advances in Information and Communication Technology (ICTA)*, 2024. 
    
-    **01. Improving Drug-Drug Interaction Prediction via SHAP-Based Feature Selection and Ensemble Learning**
+    [[BibTex](https://nthaihoc.github.io/open-notes-hub/assets/files/01_icta2024.bib)] [[PDF](https://nthaihoc.github.io/open-notes-hub/assets/files/01_icta2024.pdf)]
 
-    ---
-
-    Ngoc-Thien Vu, **<u>Thai-Hoc Nguyen</u>**, Van-Khanh Tran
-
-    *International Conference on Advances in Information and Communication Technology (ICTA), 2026.*
-
-    **Keywords:** `Drug-Drug Interaction` `SHAP` `Feature Selection` `Ensemble Learning`
-
-- <img src="../assets/images/01_icta2024.png" class="pub-img" alt="ICTA 2026">
-
-    **02. A Study on Ensemble Learning for Cervical Cytology Classification**
-
-    ---
-
-    Van-Khanh Tran, **<u>Thai-Hoc Nguyen</u>**, Chi-Cuong Nghiem, Xuan-Lam Dinh
-
-    *International Conference on Advances in Information and Communication Technology (ICTA), 2024.*
-
-    **Keywords:** `Ensemble Learning` `Cervical Cancer Cytology` `Deep Learning`
-
-- <img src="../assets/images/02_icta2024.png" class="pub-img" alt="ICTA 02">
-
-    **03. An automatic machine learning based customer segmentation model with RFM analysis**
-
-    ---
-
-    Xuan-Thi Tran, **<u>Thai-Hoc Nguyen</u>**
-
-    *International Conference on Advances in Information and Communication Technology (ICTA), 2024.*
-
-    **Keywords:** `Customer Segmentation` `RFM` `K-means Clustering` `Hadoop` `Spark`
-
-</div>
-
-[^ictu]: University of Information and Communication Technology, Thai Nguyen, Vietnam
-
-[^ttxuan]: Deputy Director, International Training Institute - ICTU.
-
-[^iast]: Institute of Applied Science and Technology - ICTU
-
-[^dxlam]: Director, Institute of Applied Science and Technology – ICTU.
-
-[^tvkhanh]: Director, Institute of Artificial Intelligence – ICTU.
-
-[^icta]: International Conference on Advances in Information and Communication Technology
+3. Van-Khanh Tran, <u>Thai-Hoc Nguyen</u>, Xuan-Lam Dinh, and Chi-Cuong Nghiem. **A Study on Ensemble Learning for Cervical Cytology Classification**. *In International Conference on Advances in Information and Communication Technology (ICTA)*, 2024. 
+   
+    [[BibTex](https://nthaihoc.github.io/open-notes-hub/assets/files/02_icta2024.bib)] [[PDF](https://nthaihoc.github.io/open-notes-hub/assets/files/02_icta2024.pdf)]
