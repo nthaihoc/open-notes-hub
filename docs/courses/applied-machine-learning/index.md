@@ -33,7 +33,7 @@ icon: material/brain
 
 **Target Audience.** Designed for beginners entering the fields of Artificial Intelligence (AI) and Machine Learning. Learners with existing foundational knowledge can also use this material as a structured, practical reference.
 
-**Structure.** Organized as a continuous progression from foundational concepts to production deployment (the notes cover key topics detailed in [syllabus](#aml-syllabus):
+**Structure.** Organized as a continuous progression from foundational concepts to production deployment (the notes cover key topics detailed in [syllabus](#aml-syllabus)):
 
 - **Foundations & Environment:** Core ML taxonomy, problem formulation, and Python data science workspace setup.
 - **Data Exploration & Engineering:** Exploratory data analysis (EDA), data cleaning, and feature engineering.
