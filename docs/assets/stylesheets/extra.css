@@ -75,5 +75,5 @@ span.katex-display,
 .md-typeset table:not([class]),
 .md-typeset table:not([class]) th,
 .md-typeset table:not([class]) td {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
