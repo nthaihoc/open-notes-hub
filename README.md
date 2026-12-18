@@ -1,112 +1,122 @@
-<div align="center">
-  <h1>☘️ OpenNotesHub</h1>
-  <p><b>A Curated Digital Garden for AI Engineering, Course Notes & Technical Knowledge</b></p>
-  <p>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=1F2937&logo=opensourceinitiative&logoColor=white" alt="License"></a>
-    <a href="https://github.com/nthaihoc/open-notes-hub/actions"><img src="https://img.shields.io/github/actions/workflow/status/nthaihoc/open-notes-hub/ci.yml?style=flat-square&label=build&labelColor=1F2937&logo=githubactions&logoColor=white" alt="Build"></a>
-    <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&labelColor=1F2937&logo=python&logoColor=white" alt="Python"></a>
-    <a href="https://zensical.org/"><img src="https://img.shields.io/badge/zensical-powered-526CFE?style=flat-square&labelColor=1F2937&logo=markdown&logoColor=white" alt="Zensical"></a>
-    <a href="https://github.com/nthaihoc/open-notes-hub/stargazers"><img src="https://img.shields.io/github/stars/nthaihoc/open-notes-hub?style=flat-square&labelColor=1F2937&color=FBBF24&logo=github&logoColor=white" alt="Stars"></a>
-  </p>
+<p style="text-align: center;">
+  <img src="docs/assets/images/ods_stickers.jpg" alt="" style="display: block; margin: 0 auto 6px auto;">
+  <sub>Image source: <a href="https://ods.ai" target="_blank">Open Data Science community (ods.ai)</a></sub>
+</p>
 
-  <p>
-    <a href="https://nthaihoc.github.io/open-notes-hub/"><img src="https://img.shields.io/badge/Live_Website-2563EB?style=flat-square&logo=google-chrome&logoColor=white" alt="Live Website"></a>
-    <a href="https://nthaihoc.github.io/open-notes-hub/about-me/"><img src="https://img.shields.io/badge/Portfolio-7C3AED?style=flat-square&logo=aboutdotme&logoColor=white" alt="Portfolio"></a>
-    <a href="https://scholar.google.com/citations?user=SvS3rssAAAAJ&hl=vi"><img src="https://img.shields.io/badge/Scholar-34A853?style=flat-square&logo=google-scholar&logoColor=white" alt="Google Scholar"></a>
-    <a href="mailto:thaihoc.ictu@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
-  </p>
+<h1 style="text-align: center; margin-bottom: 0px;">OpenNotesHub</h1>
+
+<p style="text-align: center; margin-top: 0px">
+  A curated digital garden for AI Engineering, Course Notes and Technical Knowledge.
+</p>
+
+<div align="center" markdown="1">
+
+[![License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=1F2937&logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Build](https://img.shields.io/github/actions/workflow/status/nthaihoc/open-notes-hub/ci.yml?style=flat-square&label=build&labelColor=1F2937&logo=githubactions&logoColor=white)](https://github.com/nthaihoc/open-notes-hub/actions)
+[![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?style=flat-square&labelColor=1F2937&logo=python&logoColor=white)](https://www.python.org/)
+[![Zensical](https://img.shields.io/badge/zensical-powered-526CFE?style=flat-square&labelColor=1F2937&logo=markdown&logoColor=white)](https://zensical.org/)
+[![Stars](https://img.shields.io/github/stars/nthaihoc/open-notes-hub?style=flat-square&labelColor=1F2937&color=FBBF24&logo=github&logoColor=white)](https://github.com/nthaihoc/open-notes-hub/stargazers)
+
+[![Live Website](https://img.shields.io/badge/Live_Website-2563EB?style=flat-square&logo=google-chrome&logoColor=white)](https://nthaihoc.github.io/open-notes-hub/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-7C3AED?style=flat-square&logo=aboutdotme&logoColor=white)](https://nthaihoc.github.io/open-notes-hub/about-me/)
+[![Scholar](https://img.shields.io/badge/Scholar-34A853?style=flat-square&logo=google-scholar&logoColor=white)](https://scholar.google.com/citations?user=SvS3rssAAAAJ&hl=vi)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:thaihoc.ictu@gmail.com)
+
 </div>
 
-## 📖 Overview
+## Overview
 
-**OpenNotesHub** is an open-source digital garden where I systematize and document my continuous learning journey in Artificial Intelligence (AI). It serves as a centralized repository for structured lecture notes, mathematical foundations, and practical software engineering references.
+**OpenNotesHub** is an open-source digital garden where I systematize and document my continuous learning journey in Artificial Intelligence (AI). It serves as a centralized repository for structured lecture notes, mathematical foundations, and practical software engineering references. Whether you are exploring Machine Learning, diving into Computer Vision, or building LLM applications, you will find valuable resources to support your own journey.
 
-Designed with clarity and accessibility in mind, this knowledge base supports both personal long-term reference and the broader AI community - particularly students and practitioners exploring **Machine Learning**, **Computer Vision**, **Large Language Models**, and **Backend Engineering**.
+## Installation
 
-## 📂 Repository Structure
+#### Step 1 - Clone the repository
 
-The repository keeps CI/CD automation and site configuration (`zensical.toml`) at the root, while all documentation content lives under `docs/`:
-
-```text
-open-notes-hub/
-├── .github/workflows/                 # CI/CD pipelines (build & deploy to GitHub Pages)
-├── docs/
-│   ├── courses/                       # Structured course notes
-│   │   ├── applied-machine-learning/  # Applied Machine Learning
-│   │   ├── computer-vision-foundations/ # Computer Vision Foundations
-│   │   └── large-language-models/     # Large Language Models
-│   ├── knowledge-base/                # Practical engineering references
-│   │   ├── fastapi/                   # FastAPI tutorials
-│   │   └── rag/                       # RAG frameworks
-│   ├── about-me/                      # Author bio, skills & publications
-│   └── includes/                      # Custom HTML partials & template overrides
-├── zensical.toml                      # Zensical site, theme, extensions & plugins config
-├── requirements.txt                   # Python dependencies
-├── LICENSE
-└── README.md
-```
-
-## 🚀 Local Development & Installation
-
-This site has been migrated from MkDocs to **[Zensical](https://zensical.org/)** - a modern static site generator built by the creators of Material for MkDocs. To preview or edit the documentation locally, ensure you have **Python 3.12+** installed and follow these steps:
-
-**Step 1: Clone the repository**
 ```bash
 git clone https://github.com/nthaihoc/open-notes-hub.git
 cd open-notes-hub
 ```
 
-**Step 2: Create a virtual environment and install dependencies**
+#### Step 2 - Create a virtual environment and install dependencies
+
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate 
+# On Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-**Step 3: Start the local development server**
+#### Step 3 - Start the local development server
+
 ```bash
 zensical serve
 ```
 
-Once the server is running, open your browser and visit `http://localhost:8000/` to preview the live site with hot-reload enabled. To produce a clean static build locally, run `zensical build --clean`.
+Once the server is running, open ([http://localhost:8000/](http://localhost:8000/)) in your browser to preview the site with **hot-reload** enabled.
 
-## 🤝 Contributing
+To produce a clean static build locally, the generated output will be written to the build directory.
 
-Contributions from the community are warmly welcomed! Whether you are fixing a typo, clarifying a mathematical derivation, adding code examples, or expanding an existing topic, every improvement helps make this resource better.
+```bash
+zensical build --clean
+```
 
-### How to Contribute
+## Contributing
 
-- **Fork** the repository to your own GitHub account.
+Contributions from the community are warmly welcomed. Whether you are fixing a typo, clarifying a mathematical derivation, adding code examples, or expanding an existing topic - every improvement helps make this resource better.
 
-- **Clone** your fork locally and create a dedicated branch for your changes:
+#### How to contribute
 
-  ```bash
-  git checkout -b docs/your-topic-name
-  ```
+1. **Fork** the repository to your own GitHub account.
+2. **Clone** your fork locally and create a dedicated branch:
 
-- **Make your edits** inside the `docs/` directory and verify how they render locally using `zensical serve`.
+   ```bash
+   git checkout -b docs/your-topic-name
+   ```
 
-- **Commit** your changes with a clear, descriptive message (following [Conventional Commits](https://www.conventionalcommits.org/) is encouraged, e.g., `docs(cv): fix typo in convolution formula`).
+3. **Make your edits** inside the `docs/` directory.
+4. **Verify** how they render locally:
 
-- **Push** your branch to your fork and open a **Pull Request** against the `main` branch.
+   ```bash
+   zensical serve
+   ```
 
-### Reporting Issues & Suggestions
+5. **Commit** your changes with a clear, descriptive message.
+   Following [Conventional Commits](https://www.conventionalcommits.org/) is encouraged, for example:
 
-Found a broken link, rendering bug, or have a request for a new lecture topic? Please open a [GitHub Issue](https://github.com/nthaihoc/open-notes-hub/issues) with a brief description so we can discuss it.
+   ```bash
+   git commit -m "docs(cv): fix typo in convolution formula"
+   ```
 
-## 👏 Acknowledgments
+6. **Push** your branch to your fork and open a **Pull Request** against the `main` branch.
+
+#### Contribution guidelines
+
+- Keep changes focused and scoped to a single topic or issue.
+- Follow the existing writing style and formatting conventions.
+- Verify that your changes render correctly with `zensical serve` before submitting.
+- Reference any related issue in your Pull Request description.
+
+## Reporting Issues
+
+Found a broken link, a rendering bug, or have a request for a new lecture topic? Please open a **[GitHub Issue](https://github.com/nthaihoc/open-notes-hub/issues)** with a brief description so we can discuss it.
+
+When reporting an issue, please include:
+
+- A clear and descriptive title
+- Steps to reproduce the problem (for bugs)
+- The expected vs. actual behavior
+- Screenshots or logs, if applicable
+
+## Acknowledgments
 
 This project is made possible thanks to the incredible open-source tools and maintainers in the Python and documentation ecosystem:
 
-- **[Zensical](https://zensical.org/)** - Modern static site generator and documentation framework by [@squidfunk](https://github.com/squidfunk) and the Material for MkDocs team.
+- **[Zensical](https://zensical.org/)** — Modern static site generator and documentation framework by [@squidfunk](https://github.com/squidfunk) and the Material for MkDocs team.
+- **[markdown-exec](https://pawamoy.github.io/markdown-exec/)** — Live Python code execution and visual output rendering inside Markdown blocks.
+- **[KaTeX](https://katex.org/)** — Fast math typesetting for mathematical derivations and equations.
+- **Open-Source Contributors** — Everyone who takes the time to read, share feedback, and submit pull requests.
 
-- **[markdown-exec](https://pawamoy.github.io/markdown-exec/)** - Live Python code execution and visual output rendering inside Markdown blocks.
-
-- **[KaTeX](https://katex.org/)** - Fast math typesetting for mathematical derivations and equations.
-
-- **Open-Source Contributors** - Everyone who takes the time to read, share feedback, and submit pull requests.
-
-## ⚖️ License
+## License
 
 This repository is licensed under the **[MIT License](LICENSE)**. You are free to use, copy, modify, and distribute the content and source code for personal or educational purposes, provided that proper attribution is given to the original author.
 
