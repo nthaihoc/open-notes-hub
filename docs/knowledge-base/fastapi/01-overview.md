@@ -2,7 +2,7 @@
 title: Lesson 01. Overview and Project Setup
 ---
 
-<center markdown># Lesson 01. Overview and Project Setup</center>
+# Lesson 01. Overview and Project Setup
 
 ## 🛠️ Technical Requirements
 
