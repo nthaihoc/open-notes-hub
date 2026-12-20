@@ -77,3 +77,17 @@ span.katex-display,
 .md-typeset table:not([class]) td {
   font-size: 0.75rem;
 }
+
+.md-typeset a:not(.headerlink, .md-tag, .md-button, .footnote-ref, .footnote-backref):not(:has(img, svg)) {
+    color: rgb(31, 31, 31);
+    text-decoration: none;
+    border-bottom: 1px solid var(--md-accent-fg-color);
+    padding: 1px 4px;
+    margin: 0 -4px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+        color: var(--md-accent-fg-color);
+    }
+}

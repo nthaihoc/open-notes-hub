@@ -40,7 +40,7 @@ nav = [
 
   { "Research" = [
     { "PronScore" = [
-      "research/pronscore/00-theory-and-methods.md",
+      "research/pronscore/02-theory-and-methods.md",
     ] },
   ] },
 
