@@ -78,11 +78,11 @@ span.katex-display,
   font-size: 0.75rem;
 }
 
-.md-typeset :is(p, li, td, th, blockquote, dd) a:not(pre *, .md-button) {
+.md-typeset :is(p, li, td, th, blockquote, dd) a:not(pre *, .md-button, :has(img, svg)) {
     color: rgb(31, 31, 31);
     text-decoration: none;
     transition: background-color 0.2s ease, color 0.2s ease;
-    border-bottom: 1px solid rgb(144, 144, 144);
+    border-bottom: 1px solid var(--md-accent-fg-color);
     &:hover {
         color: var(--md-accent-fg-color);
     }
